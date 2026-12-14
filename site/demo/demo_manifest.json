@@ -1,0 +1,25 @@
+{
+  "version": "Dev_V0.9.0-DEMO",
+  "environment": "PUBLIC_DEMO",
+  "status": "BUILDING",
+  "source_release": "Dev_V0.8.0",
+  "frontend_files": [
+    "index.html",
+    "platform.html",
+    "shared.js",
+    "shared.css",
+    "evaluation.js",
+    "evaluation.css",
+    "badcases.js",
+    "badcases.css",
+    "platform_layout.js",
+    "platform_layout.css",
+    "ui_day10.js",
+    "monitoring.js",
+    "monitoring.css"
+  ],
+  "historical_report_count": 8,
+  "live_api_enabled": false,
+  "coze_enabled": false,
+  "evaluation_execution_enabled": false
+}

@@ -1,0 +1,470 @@
+#bcWorkspace {
+    color: #24334a;
+    min-width: 0;
+    font-size: 14px;
+}
+
+#bcWorkspace * {
+    box-sizing: border-box;
+}
+
+.bc-card {
+    background: #fff;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+#bcWorkspace h3 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 600;
+}
+
+#bcWorkspace h4 {
+    font-size: 15px;
+    margin: 0 0 16px;
+    font-weight: 600;
+}
+
+.bc-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.bc-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(115px,1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.bc-metric {
+    background: #f7f9fc;
+    border: 1px solid #dfe5ee;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.bc-metric span {
+    display: block;
+    color: #738096;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.bc-metric strong {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.bc-muted {
+    color: #738096;
+    font-size: 12px;
+}
+
+#bcWorkspace .bc-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+#bcWorkspace .bc-filter {
+    flex: 0 1 140px;
+    width: 140px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#bcWorkspace .bc-task-filter {
+    flex-basis: 240px;
+    width: 240px;
+}
+
+#bcWorkspace .bc-filter > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+#bcWorkspace select,
+#bcWorkspace input,
+#bcWorkspace textarea {
+    border: 1px solid #dfe5ee;
+    border-radius: 6px;
+    background: #fff;
+    color: #24334a;
+    padding: 9px 11px;
+    font: inherit;
+    max-width: 100%;
+}
+
+#bcWorkspace .bc-filter select {
+    width: 100%;
+    height: 36px;
+    font-size: 13px;
+}
+
+#bcWorkspace button {
+    border: 1px solid #dfe5ee;
+    border-radius: 6px;
+    padding: 8px 13px;
+    background: #fff;
+    color: #3459c7;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#bcWorkspace button.bc-primary {
+    background: #3459c7;
+    border-color: #3459c7;
+    color: #fff;
+}
+
+#bcWorkspace button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#bcWorkspace button.bc-link {
+    border: none;
+    background: transparent;
+    padding: 4px 0;
+    color: #3459c7;
+}
+
+.bc-table-wrap {
+    overflow-x: auto;
+}
+
+.bc-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.bc-table th,
+.bc-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e8ecf2;
+    white-space: nowrap;
+}
+
+.bc-table th {
+    background: #f4f6fa;
+    color: #738096;
+    font-weight: 500;
+}
+
+.bc-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bc-priority {
+    color: #b42318;
+    font-weight: 600;
+}
+
+.bc-status {
+    display: inline-block;
+    background: #f0f3f8;
+    border-radius: 4px;
+    color: #506079;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.bc-message {
+    color: #237b58;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.bc-error {
+    color: #b42318;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+#bcDetail:empty {
+    display: none;
+}
+
+.bc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1600;
+    background: rgba(24,35,56,.30);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.bc-drawer,
+.bc-modal {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: -8px 0 30px rgba(0,0,0,.12);
+}
+
+.bc-drawer {
+    width: min(720px,100vw);
+    height: 100%;
+    animation: bcSlide .18s ease-out;
+}
+
+.bc-modal-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.bc-modal {
+    width: min(640px,100%);
+    max-height: 92vh;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.bc-overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e4e9f0;
+}
+
+#bcWorkspace #bcClose {
+    border: none;
+    font-size: 22px;
+    color: #738096;
+    padding: 2px 8px;
+}
+
+.bc-overlay-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 24px;
+}
+
+.bc-overlay-footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e4e9f0;
+    background: #fff;
+}
+
+.bc-case-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+}
+
+.bc-case-header strong {
+    font-size: 17px;
+}
+
+.bc-section {
+    padding: 20px 0;
+    border-top: 1px solid #e4e9f0;
+}
+
+.bc-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.bc-result {
+    padding: 16px;
+    border-radius: 8px;
+    background: #f7f9fc;
+    border: 1px solid #dfe5ee;
+}
+
+.bc-result span,
+.bc-result small {
+    display: block;
+    color: #738096;
+    font-size: 12px;
+}
+
+.bc-result strong {
+    display: block;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.bc-field {
+    display: grid;
+    grid-template-columns: 115px minmax(0,1fr);
+    gap: 14px;
+    margin: 14px 0;
+    line-height: 1.7;
+}
+
+.bc-field > span {
+    color: #738096;
+    font-size: 13px;
+}
+
+.bc-field > div {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.bc-form {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.bc-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.bc-form select,
+.bc-form textarea {
+    width: 100%;
+}
+
+.bc-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.bc-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.bc-form-grid label {
+    margin-bottom: 8px;
+}
+
+.bc-transition {
+    background: #f7f9fc;
+    border-radius: 6px;
+    padding: 14px;
+    font-weight: 500;
+    color: #3459c7;
+}
+
+.bc-notice {
+    background: #f7f9fc;
+    color: #65748b;
+    padding: 12px;
+    line-height: 1.6;
+    border-radius: 6px;
+}
+
+.bc-fact-reference {
+    border: 1px solid #dfe5ee;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+#bcWorkspace summary {
+    cursor: pointer;
+    color: #3459c7;
+    font-size: 13px;
+}
+
+.bc-timeline {
+    position: relative;
+    border-left: 2px solid #dfe5ee;
+    margin-left: 8px;
+    padding: 4px 0 24px 22px;
+}
+
+.bc-timeline::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    background: #3459c7;
+    border-radius: 50%;
+}
+
+.bc-timeline p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.bc-timeline small {
+    color: #738096;
+    font-size: 12px;
+}
+
+#bcWorkspace pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: auto;
+    max-height: 350px;
+    background: #f4f6fa;
+    border-radius: 6px;
+    padding: 14px;
+    font-size: 12px;
+}
+
+body:has(#bcDetail:not(:empty)) {
+    overflow: hidden;
+}
+
+@keyframes bcSlide {
+    from {transform: translateX(100%);}
+    to {transform: translateX(0);}
+}
+
+@media (max-width: 600px) {
+
+    .bc-overlay-body {
+        padding: 16px;
+    }
+
+    .bc-overlay-header,
+    .bc-overlay-footer {
+        padding: 14px 16px;
+    }
+
+    .bc-field {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .bc-modal-overlay {
+        padding: 10px;
+    }
+
+    .bc-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

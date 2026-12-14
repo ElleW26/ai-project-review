@@ -1,0 +1,57 @@
+name: Validate and deploy static portfolio
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify public files
+        shell: bash
+        run: |
+          test -f site/index.html
+          test -f site/demo/index.html
+          test -f site/demo/platform.html
+          test -z "$(find site -type l -print -quit)"
+          diff -u <(awk '{print $2}' public-files.sha256 | sort) <(find site -type f -print | sort)
+          diff -u <( { awk '{print $2}' public-files.sha256; printf '%s\n' '.github/workflows/pages.yml' 'public-files.sha256'; } | sort) <(git ls-files | sort)
+          sha256sum --strict --check public-files.sha256
+          while IFS= read -r -d "" page; do
+            rg -Fq '<meta name="robots" content="noindex">' "$page"
+          done < <(find site -type f -name '*.html' -print0)
+          if git grep -I -l -E 'BEGIN [A-Z ]*PRIVATE KEY|[?&]eo_token=|api\.coze\.cn|/api/(coze|health)-test|/Users/[^/]+/' -- site; then
+            exit 1
+          fi
+      - name: Package the site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

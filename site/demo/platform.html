@@ -1,0 +1,5003 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目管理平台 - 平台管理</title>
+
+<style>
+:root {
+    --primary: #3459c7;
+    --background: #f4f6fa;
+    --surface: #ffffff;
+    --text: #24334a;
+    --muted: #738096;
+    --border: #dfe5ee;
+    --success: #16845a;
+    --danger: #b83b45;
+    --warning: #a36b17;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--background);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.header {
+    height: 64px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.logo {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.top-nav {
+    display: flex;
+    gap: 24px;
+    font-size: 13px;
+}
+
+.top-nav .active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    min-height: calc(100vh - 64px);
+}
+
+.sidebar {
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 24px 14px;
+}
+
+.menu-label {
+    color: var(--muted);
+    font-size: 11px;
+    padding: 0 12px 12px;
+    letter-spacing: 1px;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: #526078;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+}
+
+.menu-button:hover {
+    background: #f4f6fa;
+}
+
+.menu-button.active {
+    background: #edf1ff;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.main {
+    min-width: 0;
+    padding: 26px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 12px 0 4px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 18px;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0 0 20px;
+}
+
+.notice {
+    background: #edf1f7;
+    color: #64748b;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.metric-card, .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.metric-value {
+    font-size: 29px;
+    font-weight: 650;
+    margin: 8px 0 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-help {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.card {
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    border: 1px solid #cfd8e6;
+    background: white;
+    color: var(--text);
+    border-radius: 6px;
+    padding: 9px 12px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #3459c733;
+    border-color: var(--primary);
+}
+
+.search {
+    flex: 1;
+    min-width: 180px;
+}
+
+.button {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 14px;
+    background: white;
+    color: var(--text);
+}
+
+.button:hover {
+    border-color: var(--primary);
+}
+
+.button.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+th {
+    background: #f1f4f8;
+    color: #64748b;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e8edf3;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #fafbfd;
+}
+
+.cell-title {
+    font-weight: 550;
+}
+
+.cell-sub {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #edf0f4;
+    color: #64748b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.tag.pass, .tag.success {
+    background: #eaf7ef;
+    color: var(--success);
+}
+
+.tag.fail, .tag.error, .tag.timeout {
+    background: #fceef0;
+    color: var(--danger);
+}
+
+.tag.unknown {
+    background: #fff4e0;
+    color: var(--warning);
+}
+
+.link-button {
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    padding: 4px 0;
+    white-space: nowrap;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.detail-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.detail-item {
+    min-width: 0;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.drawer {
+    width: min(880px, 96vw);
+    max-width: 96vw;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0 0 0 auto;
+    border: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--text);
+}
+
+.drawer::backdrop {
+    background: rgba(24, 35, 55, .35);
+}
+
+.drawer-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.drawer-header h2 {
+    margin: 0;
+}
+
+.drawer-body {
+    padding: 20px;
+}
+
+.rule-detail {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    background: #fafbfd;
+}
+
+details {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 14px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 550;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f0f3f8;
+    border-radius: 7px;
+    padding: 14px;
+    font-size: 12px;
+}
+
+.evidence {
+    background: #edf1ff;
+    border-left: 3px solid var(--primary);
+    padding: 12px;
+    margin: 8px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.placeholder {
+    padding: 45px 24px;
+    text-align: center;
+}
+
+.placeholder h2 {
+    margin-bottom: 10px;
+}
+
+.placeholder p {
+    color: var(--muted);
+}
+
+.progress-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 40px;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.progress-track {
+    height: 10px;
+    background: #edf0f4;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 8px;
+}
+
+@media (max-width: 1050px) {
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .layout {
+        grid-template-columns: 170px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        height: auto;
+        padding: 14px;
+        flex-wrap: wrap;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    .menu-label {
+        display: none;
+    }
+
+    .menu-button {
+        width: auto;
+        padding: 8px 12px;
+    }
+
+    .main {
+        padding: 14px;
+    }
+
+    .metric-card, .card {
+        padding: 15px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters > * {
+        width: 100%;
+    }
+}
+</style>
+
+<style>
+.platform-live-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    background: white;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+}
+
+.platform-live-toolbar label {
+    font-size: 13px;
+    color: #526078;
+    font-weight: 600;
+}
+
+.platform-live-toolbar .review-select {
+    width: 210px;
+}
+
+.platform-live-toolbar select {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #dfe5ee;
+    border-radius: 6px;
+}
+
+.platform-refresh {
+    border: 1px solid #3459c7;
+    border-radius: 6px;
+    background: #3459c7;
+    color: white;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.platform-refresh:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.platform-source-label {
+    font-size: 12px;
+    color: #738096;
+}
+
+.platform-data-message {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid #dfe5ee;
+    border-radius: 8px;
+    background: #f4f6fa;
+    color: #526078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.platform-data-message[data-status="ERROR"] {
+    background: #fff1f1;
+    color: #a43d48;
+    border-color: #efcaca;
+}
+
+.platform-data-message[data-status="SUCCESS"] {
+    background: #edf7f0;
+    color: #236c48;
+    border-color: #c5e3cf;
+}
+
+.live-detail-section {
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+    background: white;
+}
+
+.live-detail-section h3 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    color: #24334a;
+}
+
+.live-detail-section p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #526078;
+    margin: 6px 0;
+}
+
+.live-missing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.live-missing-table th,
+.live-missing-table td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #dfe5ee;
+}
+
+.live-missing-table th {
+    background: #f4f6fa;
+    color: #526078;
+}
+
+.live-missing-tag {
+    display: inline-block;
+    color: #95651e;
+    background: #fff3df;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.live-mode-warning {
+    font-size: 12px;
+    color: #95651e;
+    line-height: 1.6;
+}
+</style>
+
+<link rel="stylesheet" href="evaluation.css">
+<link rel="stylesheet" href="badcases.css">
+<link rel="stylesheet" href="platform_layout.css">
+
+<!-- DEMO_BOOTSTRAP_V1 -->
+<meta http-equiv="Content-Security-Policy"
+content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<script src="demo_data.js"></script>
+<script src="demo_api.js"></script>
+<script src="demo_history.js"></script>
+<script src="demo_fix.js"></script>
+<script src="demo_monitor_fix.js"></script>
+<script src="demo_governance.js"></script>
+<style>
+body::before {
+ content: "PUBLIC DEMO · 模拟审核 · 请勿输入真实业务或个人信息";
+ display: block;
+ position: relative;
+ z-index: 9999;
+ text-align: center;
+ padding: 8px;
+ background: #5148CD;
+ color: white;
+ font-size: 13px;
+}
+</style>
+
+<style id="DEMO_FIXED_MODE">
+.d11-mode-control {
+    pointer-events: none;
+}
+#platformExecutionMode {
+    pointer-events: none;
+}
+</style>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">AI</div>
+        <span>项目管理平台</span>
+    </div>
+
+    <nav class="top-nav">
+        <a href="index.html">立项工作台</a>
+        <span class="active">平台管理</span>
+    </nav>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="menu-label">平台管理</div>
+
+        <button class="menu-button"
+            data-page="overview">
+            审核概览
+        </button>
+
+        <button class="menu-button active"
+            data-page="records">
+            审核记录
+        </button>
+
+        <button class="menu-button"
+            data-page="rules">
+            规则管理
+        </button>
+
+        <button class="menu-button"
+            data-page="evaluation">
+            质量评测
+        </button>
+
+        <button class="menu-button"
+            data-page="badcases">
+            Bad Case管理
+        </button>
+
+        <button class="menu-button"
+            data-page="versions">
+            版本管理
+        </button>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="breadcrumb" id="breadcrumb">
+            平台管理 / 审核记录
+        </div>
+
+        <h1 id="pageTitle">审核记录</h1>
+
+        <p class="subtitle" id="pageSubtitle">
+            查看项目审核记录及规则执行明细。
+        </p>
+
+        <div class="notice">
+            DEMO · 当前页面使用独立模拟数据。
+            不代表真实AI执行结果或质量评测指标。
+        </div>
+
+        <section id="metrics" class="metrics"></section>
+
+        <section id="pageContent"></section>
+
+    </main>
+
+</div>
+
+<dialog id="reviewDrawer" class="drawer">
+
+    <div class="drawer-header">
+
+        <div>
+            <h2>项目审核详情</h2>
+            <div class="meta" id="drawerSubtitle"></div>
+        </div>
+
+        <button class="button" id="closeDrawer">
+            关闭
+        </button>
+
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+</dialog>
+
+<script>
+"use strict";
+
+// =====================================
+// 1. 通用工具
+// =====================================
+
+const $ = id => document.getElementById(id);
+
+function esc(value) {
+
+    return String(value ?? "—").replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]
+    );
+}
+
+function tag(value) {
+
+    const text = value ?? "—";
+
+    const classes = {
+        PASS: "pass",
+        FAIL: "fail",
+        UNKNOWN: "unknown",
+        SUCCESS: "success",
+        ERROR: "error",
+        TIMEOUT: "timeout"
+    };
+
+    return '<span class="tag ' +
+        (classes[text] || "") +
+        '">' + esc(text) + '</span>';
+}
+
+function typeName(type) {
+
+    return {
+        creator_operation: "创作者运营",
+        offline_event: "线下活动"
+    }[type] || "未知类型";
+}
+
+function item(label, value, full = false) {
+
+    return `
+        <div class="detail-item ${full ? "full" : ""}">
+            <div class="detail-label">${esc(label)}</div>
+            <div class="detail-value">${esc(value)}</div>
+        </div>
+    `;
+}
+
+
+// =====================================
+// 2. 规则库
+// =====================================
+
+const RULES = [
+
+    ["R001", "项目目标规范检查", "ai", "all"],
+    ["R002-A", "项目周期有效性检查", "program", "all"],
+    ["R002-B", "后置补立项检查", "program", "creator_operation"],
+    ["R003", "活动背景及目的检查", "hybrid", "offline_event"],
+    ["R004", "目标与描述一致性检查", "hybrid", "all"],
+    ["R005", "基础必填信息检查", "program", "all"],
+    ["R006", "预算规范检查", "program", "all"],
+    ["R007", "收益规范检查", "hybrid", "all"],
+    ["R008", "ROI计算一致性检查", "program", "all"],
+    ["R009", "创作者人群检查", "hybrid", "creator_operation"],
+    ["R010", "运营动作可执行性检查", "hybrid", "creator_operation"],
+    ["R011", "线下活动基础信息检查", "hybrid", "offline_event"],
+    ["R012", "线下活动风险检查", "hybrid", "offline_event"]
+
+].map(([id, name, type, scope]) => ({
+    id,
+    name,
+    type,
+    scope,
+    version: ["R001", "R006", "R008", "R012"]
+        .includes(id) ? "1.1" : "1.0"
+}));
+
+const IMPLEMENTED = new Set([
+    "R001", "R006", "R008", "R012"
+]);
+
+
+// =====================================
+// 3. 模拟项目数据
+// =====================================
+
+const BASE_PROJECT = {
+    project_id: "MOCK_P001",
+    project_name: "创作者发布率提升专项",
+    project_type: "creator_operation",
+    start_date: "2027-03-01",
+    end_date: "2027-03-31",
+    submitted_at: "2027-02-20T10:00:00+08:00",
+    applicant_id: "U001",
+    cost_department_id: "D001",
+    applicant_department_id: "D002",
+    application_type: "budget_only",
+    project_goal:
+        "截至2027年3月31日，创作者发布率达到85%。",
+    project_background:
+        "当前创作者发布率为70%，需要通过运营专项提升发布率。",
+    project_description:
+        "面向全量创作者开展内容培训及发布提醒，提升创作者发布率。",
+    project_document: null,
+    project_budget: 10000,
+    benefit_type: "monetary",
+    expected_benefit: {
+        amount: 50000,
+        currency: "CNY"
+    },
+    roi: 400
+};
+
+function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+
+function makeProject(changes) {
+
+    return {
+        ...clone(BASE_PROJECT),
+        ...changes
+    };
+}
+
+const PROJECTS = [
+
+    makeProject({}),
+
+    makeProject({
+        project_id: "MOCK_P002",
+        project_name: "创作者培训计划",
+        project_budget: -100,
+        roi: null
+    }),
+
+    makeProject({
+        project_id: "MOCK_P003",
+        project_name: "线下创作者交流活动",
+        project_type: "offline_event",
+        application_type: "both",
+        project_goal:
+            "截至2027年3月31日，活动参与者满意度达到90%。",
+        project_background:
+            "创作者需要线下交流机会，计划举办交流活动。",
+        project_description:
+            "2027年3月15日在室内会议厅举办80人的创作者交流活动。" +
+            "流程包括签到、主题分享和交流。" +
+            "活动运营负责现场流程。" +
+            "医疗风险：配置急救箱，由医疗负责人负责。" +
+            "疏散风险：保持安全出口畅通，由现场安全负责人负责。" +
+            "消防及设备风险：提前检查消防设施，由场地负责人负责。",
+        benefit_type: "quantitative",
+        expected_benefit: {
+            metric: "活动满意度",
+            value: 90,
+            unit: "%"
+        },
+        roi: null
+    }),
+
+    makeProject({
+        project_id: "MOCK_P004",
+        project_name: "线下品牌推广活动",
+        project_type: "offline_event",
+        application_type: "both",
+        project_goal:
+            "截至2027年3月31日，活动满意度达到90%。",
+        project_background:
+            "品牌需要通过线下交流提升用户满意度。",
+        project_description:
+            "2027年3月15日在室内会议厅举办150人的品牌活动。" +
+            "流程包括签到、品牌分享及交流。" +
+            "活动运营负责现场流程。" +
+            "医疗风险：配置急救箱，由医疗负责人负责。" +
+            "疏散风险：保持出口畅通，由安全负责人负责。" +
+            "消防及设备风险：检查消防设备，由场地负责人负责。",
+        benefit_type: "quantitative",
+        expected_benefit: {
+            metric: "活动满意度",
+            value: 90,
+            unit: "%"
+        },
+        roi: null
+    })
+
+];
+
+
+// =====================================
+// 4. 模拟23字段规则输出
+// =====================================
+
+function makeRuleOutput(
+    runId,
+    project,
+    rule,
+    changes = {}
+) {
+
+    const status =
+        changes.execution_status || "SUCCESS";
+
+    const notExecuted = [
+        "SKIPPED",
+        "NOT_APPLICABLE"
+    ].includes(status);
+
+    const record = {
+
+        run_id: runId,
+
+        project_id: project.project_id,
+
+        rule_id: rule.id,
+
+        execution_status: status,
+
+        result: "PASS",
+
+        reason: "模拟规则检查通过。",
+
+        suggestion: null,
+
+        evidence: [],
+
+        field_results: [],
+
+        error_code: null,
+
+        error_message: null,
+
+        attempt_count: notExecuted ? 0 : 1,
+
+        retry_count: 0,
+
+        duration_ms: notExecuted
+            ? 0
+            : rule.type === "program"
+                ? 12
+                : 1250,
+
+        executed_at: "2026-12-09T07:30:00Z",
+
+        schema_version: "1.0",
+
+        rule_version: rule.version,
+
+        rule_set_version: "1.3",
+
+        workflow_version: "0.4.0-dev",
+
+        prompt_version:
+            !notExecuted && rule.type !== "program"
+                ? "MOCK_PROMPT_1.0"
+                : null,
+
+        model_version:
+            !notExecuted && rule.type !== "program"
+                ? "MOCK_MODEL"
+                : null,
+
+        execution_type: rule.type,
+
+        detail: {
+            execution_mode: "MOCK",
+            simulated: true
+        }
+
+    };
+
+    return {
+        ...record,
+        ...changes
+    };
+}
+
+
+// =====================================
+// 5. 模拟审核记录
+// =====================================
+
+function makeReview(project, index) {
+
+    const runId =
+        "MOCK_RUN_" + String(index + 1).padStart(3, "0");
+
+    const records = RULES.map(rule => {
+
+        // 项目类型适用性判断
+        if (
+            rule.scope !== "all" &&
+            rule.scope !== project.project_type
+        ) {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    execution_status: "NOT_APPLICABLE",
+                    result: "NA",
+                    reason: "当前项目类型不适用。"
+                }
+            );
+        }
+
+        // 非货币收益不适用ROI
+        if (
+            rule.id === "R008" &&
+            project.benefit_type !== "monetary"
+        ) {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    execution_status: "NOT_APPLICABLE",
+                    result: "NA",
+                    reason: "非货币收益不适用ROI。"
+                }
+            );
+        }
+
+        // 预算违规
+        if (
+            rule.id === "R006" &&
+            index === 1
+        ) {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    result: "FAIL",
+                    reason: "项目预算为负数。",
+                    suggestion: "请将预算修改为合法金额。",
+                    field_results: [
+                        {
+                            field: "project_budget",
+                            value: -100,
+                            result: "FAIL"
+                        }
+                    ]
+                }
+            );
+        }
+
+        // ROI前置依赖未通过
+        if (
+            rule.id === "R008" &&
+            index === 1
+        ) {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    execution_status: "SKIPPED",
+                    result: null,
+                    reason: "前置规则R006未通过。"
+                }
+            );
+        }
+
+        // 模拟模型超时
+        if (
+            rule.id === "R001" &&
+            index === 2
+        ) {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    execution_status: "TIMEOUT",
+                    result: "UNKNOWN",
+                    reason: "暂时无法完成目标审核。",
+                    error_code: "MODEL_TIMEOUT",
+                    error_message: "模拟模型请求超时。",
+                    attempt_count: 2,
+                    retry_count: 1,
+                    duration_ms: 61000
+                }
+            );
+        }
+
+        // 模拟活动风险遗漏
+        if (
+            rule.id === "R012" &&
+            index === 3
+        ) {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    result: "FAIL",
+                    reason:
+                        "大型室内活动缺少人群管理及活动取消风险措施。",
+                    suggestion:
+                        "请补充人群管理及活动取消风险措施和负责人。",
+                    evidence: [
+                        {
+                            field: "project_description",
+                            quote: "举办150人的品牌活动"
+                        }
+                    ],
+                    detail: {
+                        execution_mode: "MOCK",
+                        simulated: true,
+                        event_scale: 150,
+                        event_format: "indoor",
+                        missing_risks: [
+                            "crowd",
+                            "cancellation"
+                        ]
+                    }
+                }
+            );
+        }
+
+        // 模拟目标审核通过
+        if (rule.id === "R001") {
+
+            return makeRuleOutput(
+                runId, project, rule,
+                {
+                    reason:
+                        "项目目标包含明确的衡量指标、目标值及完成时间。",
+                    evidence: [
+                        {
+                            field: "project_goal",
+                            quote: project.project_goal
+                        }
+                    ]
+                }
+            );
+        }
+
+        return makeRuleOutput(
+            runId, project, rule
+        );
+
+    });
+
+    const summary = {
+        pass_count: 0,
+        fail_count: 0,
+        unknown_count: 0,
+        skipped_count: 0,
+        na_count: 0,
+        missing_count: 0,
+        error_count: 0,
+        timeout_count: 0,
+        finished_count: records.length
+    };
+
+    records.forEach(record => {
+
+        const resultKeys = {
+            PASS: "pass_count",
+            FAIL: "fail_count",
+            UNKNOWN: "unknown_count",
+            NA: "na_count"
+        };
+
+        const key = resultKeys[record.result];
+
+        if (key) summary[key]++;
+
+        if (record.execution_status === "SKIPPED") {
+            summary.skipped_count++;
+        }
+
+        if (record.execution_status === "ERROR") {
+            summary.error_count++;
+        }
+
+        if (record.execution_status === "TIMEOUT") {
+            summary.timeout_count++;
+        }
+    });
+
+    const incomplete = Boolean(
+        summary.unknown_count ||
+        summary.skipped_count ||
+        summary.missing_count
+    );
+
+    const result = summary.fail_count
+        ? "FAIL"
+        : incomplete
+            ? "UNKNOWN"
+            : summary.pass_count
+                ? "PASS"
+                : "UNKNOWN";
+
+    return {
+
+        run_id: runId,
+
+        request_id:
+            "MOCK_REQ_" + String(index + 1).padStart(3, "0"),
+
+        project,
+
+        project_result: result,
+
+        review_complete: true,
+
+        has_incomplete_review: incomplete,
+
+        allow_submit: true,
+
+        execution_mode: "MOCK",
+
+        rule_summary: summary,
+
+        rule_results: records,
+
+        reviewed_at:
+            "2026-12-09 15:" +
+            String(30 + index).padStart(2, "0") +
+            ":00"
+
+    };
+}
+
+const REVIEWS = [];
+
+
+// =====================================
+// 6. 审核统计
+// =====================================
+
+function getStats() {
+
+    const total = REVIEWS.length;
+
+    const passed = REVIEWS.filter(
+        r => r.project_result === "PASS"
+    ).length;
+
+    const failed = REVIEWS.filter(
+        r => r.project_result === "FAIL"
+    ).length;
+
+    const unknown = REVIEWS.filter(
+        r => r.project_result === "UNKNOWN"
+    ).length;
+
+    const errors = REVIEWS.reduce(
+        (sum, r) =>
+            sum +
+            r.rule_summary.error_count +
+            r.rule_summary.timeout_count,
+        0
+    );
+
+    return {
+        total,
+        passed,
+        failed,
+        unknown,
+        errors,
+        passRate: total
+            ? (passed / total * 100).toFixed(1) + "%"
+            : "—"
+    };
+}
+
+function renderMetrics() {
+
+    const stats = getStats();
+
+    const cards = [
+        ["审核次数", stats.total, "模拟审核记录总数"],
+        ["审核通过率", stats.passRate, "PASS次数 / 全部审核次数"],
+        ["审核不通过", stats.failed, "项目结论为FAIL"],
+        ["规则异常数", stats.errors, "ERROR及TIMEOUT规则次数"]
+    ];
+
+    $("metrics").innerHTML = cards.map(
+        ([label, value, help]) => `
+            <div class="metric-card">
+                <div class="metric-label">${esc(label)}</div>
+                <div class="metric-value">${esc(value)}</div>
+                <div class="metric-help">${esc(help)}</div>
+            </div>
+        `
+    ).join("");
+}
+
+
+// =====================================
+// 7. 审核记录及筛选
+// =====================================
+
+// UI030_ASSOCIATION_V1 / UI030_ASSOCIATION_V3
+let associationProjects = null;
+function associationStatus(review) {
+    if (document.getElementById("platformExecutionMode")?.value === "MOCK") return "MOCK";
+    if (!Array.isArray(associationProjects)) return "UNAVAILABLE";
+    const project = associationProjects.find(p => p.project_id === review.project.project_id);
+    if (!project) return "INDEPENDENT";
+    return project.latest_review_run_id === review.run_id ? "CURRENT" : "HISTORY";
+}
+function associationMetrics() {
+    if (!Array.isArray(associationProjects)) return null;
+    const linked = new Set(REVIEWS.filter(r => associationStatus(r) === "CURRENT").map(r => r.project.project_id));
+    return { projects: new Set(associationProjects.map(p=>p.project_id)).size, reviewed: linked.size, runs: REVIEWS.length,
+        independent: REVIEWS.filter(r => associationStatus(r) === "INDEPENDENT").length };
+}
+function associationLabel(review) {
+    return ({CURRENT:"当前有效", HISTORY:"历史审核", INDEPENDENT:"独立审核", UNAVAILABLE:"关联不可用", MOCK:"模拟审核"})[associationStatus(review)];
+}
+function renderRecords() {
+
+    $("pageContent").innerHTML = `
+
+        <section class="card">
+
+            <h2>项目审核记录</h2>
+            <div id="associationMetrics" class="metrics" style="margin:12px 0"></div>
+            <p class="meta">业务项目按项目ID去重；审核按Run ID计数。已审核业务项目仅统计当前有效关联。</p>
+
+            <div class="filters">
+
+                <input id="searchInput"
+                    class="search"
+                    placeholder="搜索项目名称、项目ID或Run ID">
+
+                <select id="typeFilter">
+                    <option value="">全部项目类型</option>
+                    <option value="creator_operation">创作者运营</option>
+                    <option value="offline_event">线下活动</option>
+                </select>
+
+                <select id="resultFilter">
+                    <option value="">全部审核结论</option>
+                    <option value="PASS">PASS</option>
+                    <option value="FAIL">FAIL</option>
+                    <option value="UNKNOWN">UNKNOWN</option>
+                </select>
+
+                <select id="associationFilter">
+                    <option value="">全部关联状态</option>
+                    <option value="CURRENT">当前有效</option>
+                    <option value="HISTORY">历史审核</option>
+                    <option value="INDEPENDENT">独立审核</option>
+                </select>
+                <button class="button" id="resetFilters">
+                    重置
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>项目名称 / ID</th>
+                            <th>项目类型</th>
+                            <th>审核结论</th>
+                            <th>执行情况</th>
+                            <th>关联状态</th>
+                            <th>审核时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordRows"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="meta" id="recordCount"></p>
+
+        </section>
+    `;
+
+    $("searchInput").addEventListener(
+        "input", updateRecordRows
+    );
+
+    $("typeFilter").addEventListener(
+        "change", updateRecordRows
+    );
+
+    $("resultFilter").addEventListener(
+        "change", updateRecordRows
+    );
+
+    $("associationFilter").addEventListener("change", updateRecordRows);
+    $("resetFilters").addEventListener(
+        "click",
+        () => {
+            $("searchInput").value = "";
+            $("typeFilter").value = "";
+            $("resultFilter").value = "";
+            $("associationFilter").value = "";
+            updateRecordRows();
+        }
+    );
+
+    updateRecordRows();
+}
+
+function updateRecordRows() {
+
+    const keyword =
+        $("searchInput").value.trim().toLowerCase();
+
+    const type = $("typeFilter").value;
+
+    const result = $("resultFilter").value;
+    const association = $("associationFilter").value;
+    const stats = associationMetrics();
+    $("associationFilter").disabled = !stats;
+    $("associationMetrics").innerHTML = [
+        ["业务项目总数", stats?.projects], ["已审核业务项目", stats?.reviewed],
+        ["审核执行次数", REVIEWS.length], ["独立审核记录", stats?.independent]
+    ].map(([label,value]) => `<div class="metric-card"><div class="metric-label">${esc(label)}</div><div class="metric-value">${esc(value ?? "—")}</div></div>`).join("");
+
+    const filtered = REVIEWS.filter(review => {
+
+        const project = review.project;
+
+        const searchText = [
+            project.project_name,
+            project.project_id,
+            review.run_id
+        ].join(" ").toLowerCase();
+
+        return (
+            searchText.includes(keyword) &&
+            (!type || project.project_type === type) &&
+            (!result || review.project_result === result) &&
+            (!association || !stats || associationStatus(review) === association)
+        );
+    });
+
+    $("recordRows").innerHTML = filtered.length
+        ? filtered.map(review => `
+
+            <tr>
+
+                <td>
+                    <div class="cell-title">
+                        ${esc(review.project.project_name)}
+                    </div>
+                    <div class="cell-sub">
+                        ${esc(review.project.project_id)}
+                    </div>
+                </td>
+
+                <td>
+                    ${esc(typeName(review.project.project_type))}
+                </td>
+
+                <td>
+                    ${tag(review.project_result)}
+                </td>
+
+                <td>
+                    ${review.has_incomplete_review
+                        ? tag("UNKNOWN")
+                        : tag("SUCCESS")}
+                    <div class="cell-sub">
+                        ${review.has_incomplete_review
+                            ? "存在未完成或跳过规则"
+                            : "已获得完整规则结论"}
+                    </div>
+                </td>
+
+                <td>${esc(associationLabel(review))}</td>
+                <td>${esc(review.reviewed_at)}</td>
+
+                <td>
+                    <button class="link-button"
+                        data-run="${esc(review.run_id)}">
+                        查看详情
+                    </button>
+                </td>
+
+            </tr>
+
+        `).join("")
+        : '<tr><td colspan="7" class="empty">没有匹配的审核记录</td></tr>';
+
+    $("recordCount").textContent =
+        "共 " + filtered.length + " 条审核记录";
+
+    document.querySelectorAll("[data-run]")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => openReview(button.dataset.run)
+            );
+        });
+}
+
+
+// =====================================
+// 8. 项目审核详情
+// =====================================
+
+function openReview(runId) {
+
+    const review = REVIEWS.find(
+        r => r.run_id === runId
+    );
+
+    if (!review) return;
+
+    const project = review.project;
+    const summary = review.rule_summary;
+
+    $("drawerSubtitle").textContent = runId;
+
+    $("drawerBody").innerHTML = `
+
+        <section class="card">
+
+            <h2>01 项目及审核信息</h2>
+
+            <div class="detail-grid">
+
+                ${item("项目名称", project.project_name, true)}
+                ${item("项目ID", project.project_id)}
+                ${item("项目类型", typeName(project.project_type))}
+                ${item("Run ID", review.run_id)}
+                ${item("Request ID", review.request_id)}
+                ${item("审核时间", review.reviewed_at)}
+                ${item("项目审核结论", review.project_result)}
+                ${item("规则记录是否齐全",
+                    review.review_complete ? "是" : "否")}
+                ${item("审核是否存在不完整结论",
+                    review.has_incomplete_review ? "是" : "否")}
+                ${item("允许继续提交",
+                    review.allow_submit ? "是" : "否")}
+
+            </div>
+
+            <details>
+
+                <summary>展开项目原始信息</summary>
+
+                <div class="detail-grid"
+                    style="margin-top:16px">
+
+                    ${item("项目目标", project.project_goal, true)}
+                    ${item("项目背景", project.project_background, true)}
+                    ${item("项目描述", project.project_description, true)}
+                    ${item("项目预算", project.project_budget)}
+                    ${item("ROI",
+                        project.roi === null
+                            ? "不适用或无法计算"
+                            : project.roi + "%")}
+
+                </div>
+
+                <details>
+                    <summary>查看完整项目JSON</summary>
+                    <pre>${esc(JSON.stringify(project, null, 2))}</pre>
+                </details>
+
+            </details>
+
+        </section>
+
+        <section class="card">
+
+            <h2>02 规则审核汇总</h2>
+
+            <div class="detail-grid">
+
+                ${item("PASS", summary.pass_count)}
+                ${item("FAIL", summary.fail_count)}
+                ${item("UNKNOWN", summary.unknown_count)}
+                ${item("SKIPPED", summary.skipped_count)}
+                ${item("NA", summary.na_count)}
+                ${item("缺失结果", summary.missing_count)}
+                ${item("ERROR", summary.error_count)}
+                ${item("TIMEOUT", summary.timeout_count)}
+
+            </div>
+
+            <p class="meta">
+                ERROR及TIMEOUT属于UNKNOWN的子集，
+                不重复计入规则结论总数。
+            </p>
+
+        </section>
+
+        <section class="card">
+
+            <h2>03 规则执行明细</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>规则</th>
+                            <th>执行状态</th>
+                            <th>审核结论</th>
+                            <th>耗时</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${review.rule_results.map(record => {
+
+                            const rule = RULES.find(
+                                r => r.id === record.rule_id
+                            );
+
+                            return `
+                                <tr>
+
+                                    <td>
+                                        ${esc(record.rule_id)}
+                                        <div class="cell-sub">
+                                            ${esc(rule?.name)}
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        ${tag(record.execution_status)}
+                                    </td>
+
+                                    <td>
+                                        ${tag(record.result)}
+                                    </td>
+
+                                    <td>
+                                        ${esc(record.duration_ms)} ms
+                                    </td>
+
+                                    <td>
+                                        <button class="link-button"
+                                            data-rule="${esc(record.rule_id)}">
+                                            查看详情
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            `;
+
+                        }).join("")}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="ruleDetail" hidden></div>
+
+        </section>
+
+    `;
+
+    $("drawerBody")
+        .querySelectorAll("[data-rule]")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => showRuleDetail(
+                    review,
+                    button.dataset.rule
+                )
+            );
+        });
+
+    if (!$("reviewDrawer").open) {
+        $("reviewDrawer").showModal();
+    }
+
+    $("reviewDrawer").scrollTop = 0;
+}
+
+
+// =====================================
+// 9. 规则详情分层展示
+// =====================================
+
+function showRuleDetail(review, ruleId) {
+
+    const record = review.rule_results.find(
+        r => r.rule_id === ruleId
+    );
+
+    if (!record) return;
+
+    const rule = RULES.find(
+        r => r.id === ruleId
+    );
+
+    const evidenceHtml = record.evidence.length
+        ? record.evidence.map(e => `
+
+            <div class="evidence">
+                <div class="meta">
+                    ${esc(e.field)}
+                </div>
+                ${esc(e.quote)}
+            </div>
+
+        `).join("")
+        : '<p class="meta">无文本原文依据</p>';
+
+    const originalHtml = record.evidence.length
+        ? record.evidence.map(e =>
+
+            item(
+                "原始字段：" + e.field,
+                review.project[e.field],
+                true
+            )
+
+        ).join("")
+        : "";
+
+    $("ruleDetail").hidden = false;
+
+    $("ruleDetail").innerHTML = `
+
+        <div class="rule-detail">
+
+            <h2>
+                ${esc(ruleId)} · ${esc(rule.name)}
+            </h2>
+
+            <h3>第一层：核心审核信息</h3>
+
+            <div class="detail-grid">
+
+                ${item("执行状态", record.execution_status)}
+                ${item("审核结论", record.result)}
+                ${item("判断原因", record.reason, true)}
+                ${item("修改建议", record.suggestion, true)}
+
+            </div>
+
+            <details open>
+
+                <summary>第二层：原文依据及人工复核</summary>
+
+                <div style="margin-top:14px">
+
+                    <h3>原文依据</h3>
+
+                    ${evidenceHtml}
+
+                    <div class="detail-grid">
+                        ${originalHtml}
+                    </div>
+
+                    <h3 style="margin-top:18px">
+                        字段检查明细
+                    </h3>
+
+                    <pre>${esc(JSON.stringify(
+                        record.field_results, null, 2
+                    ))}</pre>
+
+                    <div class="detail-grid">
+
+                        ${item("人工复核状态", "尚未复核")}
+                        ${item("人工复核结论", "—")}
+                        ${item("Bad Case归因", "待人工判断")}
+
+                    </div>
+
+                    <p class="meta">
+                        人工复核及Bad Case编辑功能将在后续阶段接入。
+                    </p>
+
+                </div>
+
+            </details>
+
+            <details>
+
+                <summary>第三层：技术日志及版本信息</summary>
+
+                <div class="detail-grid"
+                    style="margin-top:16px">
+
+                    ${item("错误码", record.error_code)}
+                    ${item("异常原因", record.error_message)}
+                    ${item("执行次数", record.attempt_count)}
+                    ${item("重试次数", record.retry_count)}
+                    ${item("执行耗时", record.duration_ms + " ms")}
+                    ${item("执行类型", record.execution_type)}
+                    ${item("执行时间", record.executed_at)}
+                    ${item("协议版本", record.schema_version)}
+                    ${item("规则版本", record.rule_version)}
+                    ${item("规则集版本", record.rule_set_version)}
+                    ${item("工作流版本", record.workflow_version)}
+                    ${item("Prompt版本", record.prompt_version)}
+                    ${item("模型版本", record.model_version)}
+
+                </div>
+
+                <details>
+
+                    <summary>
+                        查看完整23字段JSON
+                    </summary>
+
+                    <pre>${esc(JSON.stringify(
+                        record, null, 2
+                    ))}</pre>
+
+                </details>
+
+            </details>
+
+        </div>
+
+    `;
+
+    $("ruleDetail").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// =====================================
+// 10. 审核概览
+// =====================================
+
+function renderOverview() {
+
+    const stats = getStats();
+
+    const results = [
+        ["PASS", stats.passed],
+        ["FAIL", stats.failed],
+        ["UNKNOWN", stats.unknown]
+    ];
+
+    $("pageContent").innerHTML = `
+
+        <section class="card">
+
+            <h2>项目审核结论分布</h2>
+
+            ${results.map(([label, count]) => `
+
+                <div class="progress-row">
+
+                    <div>${tag(label)}</div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+                            style="width:${
+                                stats.total
+                                    ? count / stats.total * 100
+                                    : 0
+                            }%">
+                        </div>
+
+                    </div>
+
+                    <div>${count}</div>
+
+                </div>
+
+            `).join("")}
+
+            <p class="meta">
+                统计范围：当前4条模拟审核记录。
+            </p>
+
+        </section>
+
+        <section class="card">
+
+            <h2>规则执行异常</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>项目名称</th>
+                            <th>规则</th>
+                            <th>异常类型</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${REVIEWS.flatMap(review =>
+
+                            review.rule_results
+                                .filter(record =>
+                                    ["ERROR", "TIMEOUT"]
+                                        .includes(record.execution_status)
+                                )
+                                .map(record => `
+
+                                    <tr>
+
+                                        <td>
+                                            ${esc(review.project.project_name)}
+                                        </td>
+
+                                        <td>
+                                            ${esc(record.rule_id)}
+                                        </td>
+
+                                        <td>
+                                            ${tag(record.execution_status)}
+                                        </td>
+
+                                        <td>
+                                            <button class="link-button"
+                                                data-run="${esc(review.run_id)}"
+                                                data-target-rule="${esc(record.rule_id)}">
+                                                定位异常
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                `)
+
+                        ).join("") ||
+                        '<tr><td colspan="4" class="empty">暂无异常</td></tr>'}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    `;
+
+    document.querySelectorAll("[data-target-rule]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const review = REVIEWS.find(
+                    r => r.run_id === button.dataset.run
+                );
+
+                if (!review) return;
+
+                openReview(review.run_id);
+
+                showRuleDetail(
+                    review,
+                    button.dataset.targetRule
+                );
+            });
+        });
+}
+
+
+// =====================================
+// 11. 规则管理
+// =====================================
+
+function renderRules() {
+
+    $("pageContent").innerHTML = `
+
+        <section class="card">
+
+            <h2>业务规则库 V1.3</h2>
+
+            <p class="meta">
+                已设计13条规则。
+                当前后端候选版本独立实现4条。
+                本页面为只读展示，不支持修改真实规则配置。
+            </p>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>规则ID</th>
+                            <th>规则名称</th>
+                            <th>执行方式</th>
+                            <th>适用范围</th>
+                            <th>版本</th>
+                            <th>开发状态</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        ${RULES.map(rule => `
+
+                            <tr>
+
+                                <td>${esc(rule.id)}</td>
+
+                                <td>${esc(rule.name)}</td>
+
+                                <td>
+                                    ${esc({
+                                        program: "程序",
+                                        ai: "AI",
+                                        hybrid: "混合"
+                                    }[rule.type])}
+                                </td>
+
+                                <td>
+                                    ${esc(rule.scope === "all"
+                                        ? "通用规则"
+                                        : typeName(rule.scope))}
+                                </td>
+
+                                <td>${esc(rule.version)}</td>
+
+                                <td>
+                                    ${IMPLEMENTED.has(rule.id)
+                                        ? "已独立实现"
+                                        : "待开发"}
+                                </td>
+
+                            </tr>
+
+                        `).join("")}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    `;
+}
+
+
+// =====================================
+// 12. 质量评测及Bad Case入口
+// =====================================
+
+function renderEvaluation() {
+
+    $("pageContent").innerHTML = `
+
+        <section class="card">
+
+            <h2>质量评测资产</h2>
+
+            <div class="detail-grid">
+
+                ${item("模拟项目样本", "50条")}
+                ${item("黄金标准答案", "650条")}
+                ${item("开发集", "35个项目")}
+                ${item("留出集", "15个项目")}
+                ${item("真实评测任务", "尚未执行")}
+                ${item("评测准确率", "—")}
+                ${item("误判率", "—")}
+                ${item("漏判率", "—")}
+
+            </div>
+
+        </section>
+
+        <section class="card placeholder">
+
+            <h2>自动化质量评测待接入</h2>
+
+            <p>
+                Day 10建设批量审核及评测能力，
+                Day 12完成独立质量评测。
+            </p>
+
+            <p>
+                当前不使用模拟审核结果计算真实AI准确率。
+            </p>
+
+        </section>
+
+    `;
+}
+
+function renderBadCases() {
+
+    $("pageContent").innerHTML = `
+
+        <section class="card placeholder">
+
+            <h2>Bad Case管理</h2>
+
+            <p>
+                后续支持人工复核、问题登记、异常归因、
+                修复验证及回归测试。
+            </p>
+
+            <p>
+                当前模拟规则FAIL或TIMEOUT
+                不直接登记为真实Bad Case。
+            </p>
+
+        </section>
+
+    `;
+}
+
+
+// =====================================
+// 13. 版本管理
+// =====================================
+
+function renderVersions() {
+
+    $("pageContent").innerHTML = `
+
+        <section class="card">
+
+            <h2>当前开发资产版本</h2>
+
+            <div class="detail-grid">
+
+                ${item("后端候选版本", "Dev V0.3.0")}
+                ${item("前端目标版本", "Dev V0.4.0")}
+                ${item("规则集版本", "V1.3")}
+                ${item("数据字典版本", "V1.1")}
+                ${item("API接口规范", "V1.0")}
+                ${item("规则输出协议", "V1.0")}
+                ${item("黄金测试集", "V1.0")}
+                ${item("当前运行模式", "MOCK")}
+
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>版本限制</h2>
+
+            <p>• 当前前端尚未连接真实后端。</p>
+            <p>• 剩余9条业务规则尚未开发。</p>
+            <p>• 尚未接入持久化审核记录。</p>
+            <p>• 尚未实现正式身份认证及权限控制。</p>
+            <p>• 尚未完成真实黄金测试集评测。</p>
+
+        </section>
+
+    `;
+}
+
+
+// =====================================
+// 14. 页面导航
+// =====================================
+
+const PAGES = {
+
+    overview: [
+        "审核概览",
+        "查看项目审核分布及规则执行异常。",
+        renderOverview
+    ],
+
+    records: [
+        "审核记录",
+        "查看项目审核记录及规则执行明细。",
+        renderRecords
+    ],
+
+    rules: [
+        "规则管理",
+        "查看业务规则配置及开发状态。",
+        renderRules
+    ],
+
+    evaluation: [
+        "质量评测",
+        "管理黄金测试集及自动化质量评测。",
+        renderEvaluation
+    ],
+
+    badcases: [
+        "Bad Case管理",
+        "管理AI误判、漏判及执行异常。",
+        renderBadCases
+    ],
+
+    versions: [
+        "版本管理",
+        "查看开发资产版本及发布边界。",
+        renderVersions
+    ]
+
+};
+
+function navigate(page) {
+
+    const config = PAGES[page];
+
+    if (!config) return;
+
+    $("breadcrumb").textContent =
+        "平台管理 / " + config[0];
+
+    $("pageTitle").textContent = config[0];
+
+    $("pageSubtitle").textContent = config[1];
+
+    $("metrics").hidden =
+        !["overview", "records"].includes(page);
+
+    document.querySelectorAll(".menu-button")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.page === page
+            );
+        });
+
+    config[2]();
+}
+
+document.querySelectorAll(".menu-button")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => navigate(button.dataset.page)
+        );
+    });
+
+$("closeDrawer").addEventListener(
+    "click",
+    () => $("reviewDrawer").close()
+);
+
+
+// =====================================
+// 15. 页面初始化
+// =====================================
+
+// DEMO: defer initial rendering
+
+</script>
+
+
+<script>
+(function () {
+    "use strict";
+
+    const API = "/api/v1/platform/project-reviews";
+
+    const control = {
+        mode: "DEMO",
+        page: "records",
+        loading: false,
+        revision: 0,
+        detailRevision: 0,
+        loadedAt: null
+    };
+
+    const DEMO_RECORDS = JSON.parse(
+        JSON.stringify(REVIEWS)
+    );
+
+    const originalNavigate = navigate;
+    const originalOpenReview = openReview;
+
+    function element(id) {
+        return document.getElementById(id);
+    }
+
+    function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+    }
+
+    function setMessage(status, message) {
+        const box = element("platformDataMessage");
+
+        if (!box) return;
+
+        box.dataset.status = status;
+        box.textContent = message;
+    }
+
+    function setLoading(loading) {
+        control.loading = loading;
+
+        const button = element("platformRefresh");
+
+        if (button) {
+            button.disabled = loading;
+            button.textContent =
+                loading ? "加载中…" : "刷新数据";
+        }
+    }
+
+    function updateSource() {
+        const label = element("platformSourceLabel");
+
+        if (!label) return;
+
+        label.textContent =
+            control.mode === "DEMO"
+            ? "数据源：浏览器本地存储"
+            : "数据源：本地模拟记录及预置演示数据";
+    }
+
+    function replaceRecords(records) {
+        REVIEWS.splice(
+            0,
+            REVIEWS.length,
+            ...records
+        );
+    }
+
+    function refreshPage() {
+        renderMetrics();
+        if (["evaluation", "badcases"].includes(control.page)) {
+            return;
+        }
+        navigate(control.page);
+    }
+
+    async function fetchData(path) {
+        const controller = new AbortController();
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            15000
+        );
+
+        try {
+            const response = await fetch(path, {
+                method: "GET",
+                cache: "no-store",
+                signal: controller.signal
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "HTTP " + response.status
+                );
+            }
+
+            const body = await response.json();
+
+            if (
+                body.code !== "SUCCESS" ||
+                !body.data ||
+                typeof body.data !== "object"
+            ) {
+                throw new Error("平台接口响应无效");
+            }
+
+            return body.data;
+
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
+    // 后端列表只返回摘要。
+    // 将摘要适配为原有页面所需的数据结构。
+    // 规则详情仅在用户点击查看时查询。
+    function adaptListItem(item) {
+
+        if (
+            !item ||
+            typeof item.run_id !== "string" ||
+            item.execution_mode !== "DEMO" ||
+            !["PASS", "FAIL", "UNKNOWN"]
+                .includes(item.project_result) ||
+            !item.rule_summary
+        ) {
+            throw new Error("模拟审核列表协议异常");
+        }
+
+        return {
+            ...item,
+
+            project: {
+                project_id: item.project_id,
+                project_name: item.project_name,
+                project_type: item.project_type
+            },
+
+            rule_results: [],
+            missing_rules: [],
+            allow_submit: true,
+            detail_loaded: false
+        };
+    }
+
+    function loadMockRecords() {
+
+        const local = ReviewStore.list()
+            .filter(record =>
+                record &&
+                record.execution_mode === "MOCK"
+            );
+
+        const demos = clone(DEMO_RECORDS)
+            .map(record => ({
+                ...record,
+                execution_mode: "MOCK"
+            }));
+
+        const unique = new Map();
+
+        [...local, ...demos].forEach(record => {
+            if (!unique.has(record.run_id)) {
+                unique.set(record.run_id, record);
+            }
+        });
+
+        return Array.from(unique.values());
+    }
+
+    async function refreshData() {
+
+        const revision = ++control.revision;
+        const mode = control.mode;
+
+        setLoading(true);
+        updateSource();
+
+        // 切换或刷新时先清空旧数据，
+        // 避免将上一个模式的数据误认为当前模式。
+        // Preserve current view while loading.
+
+        setMessage(
+            "LOADING",
+            mode === "DEMO"
+                ? "正在查询模拟审核记录……"
+                : "正在读取模拟审核记录……"
+        );
+
+        try {
+            let records;
+            let projects = null;
+
+            if (mode === "DEMO") {
+
+                const data = await fetchData(API);
+
+                if (
+                    data.execution_mode !== "DEMO" ||
+                    !Array.isArray(data.items)
+                ) {
+                    throw new Error(
+                        "模拟审核列表数据格式异常"
+                    );
+                }
+
+                records = data.items.map(adaptListItem);
+                try {
+                    const projectData = await fetchData("/api/v1/projects");
+                    if (!Array.isArray(projectData.items) || projectData.items.some(p => !p || typeof p.project_id !== "string" || p.execution_mode !== "DEMO")) throw new Error("项目列表协议异常");
+                    projects = projectData.items;
+                } catch (error) { console.warn("UI030 项目关联不可用", error); }
+
+            } else {
+
+                records = loadMockRecords();
+            }
+
+            // 防止切换模式后的迟到响应覆盖当前页面。
+            if (
+                revision !== control.revision ||
+                mode !== control.mode
+            ) return;
+
+            associationProjects = projects;
+            replaceRecords(records);
+
+            control.loadedAt =
+                new Date().toLocaleString("zh-CN");
+
+            refreshPage();
+
+            if (!records.length) {
+
+                setMessage(
+                    "SUCCESS",
+                    mode === "DEMO"
+                        ? "当前没有模拟审核记录。请先在业务工作台发起模拟审核。"
+                        : "当前没有模拟审核记录。"
+                );
+
+            } else {
+
+                setMessage(
+                    "SUCCESS",
+                    mode +
+                    " · 已加载 " +
+                    records.length +
+                    " 条审核记录 · 更新时间：" +
+                    control.loadedAt
+                );
+            }
+
+        } catch (error) {
+
+            if (revision !== control.revision) return;
+
+            replaceRecords([]);
+            refreshPage();
+
+            setMessage(
+                "ERROR",
+                mode === "DEMO"
+                    ? "模拟审核记录加载失败，请刷新页面重试。"
+                    : "模拟记录读取失败，请检查本地存储。"
+            );
+
+            console.error(
+                "Platform data load failed:",
+                error
+            );
+
+        } finally {
+
+            if (revision === control.revision) {
+                setLoading(false);
+            }
+        }
+    }
+
+    // ====================================
+    // 3. 模拟审核详情
+    // ====================================
+
+    function validateDetail(data, runId) {
+
+        if (
+            data.run_id !== runId ||
+            data.execution_mode !== "DEMO" ||
+            data.run_status !== "COMPLETED" ||
+            !data.project ||
+            !Array.isArray(data.rule_results) ||
+            !Array.isArray(data.missing_rules) ||
+            !data.rule_summary
+        ) {
+            throw new Error("审核详情协议不符合要求");
+        }
+
+        const ids = [
+            ...data.rule_results.map(r => r.rule_id),
+            ...data.missing_rules.map(r => r.rule_id)
+        ];
+
+        const expected = RULES.map(r => r.id);
+
+        if (
+            ids.length !== expected.length ||
+            new Set(ids).size !== ids.length ||
+            !expected.every(id => ids.includes(id))
+        ) {
+            throw new Error("规则清单不完整或存在重复ID");
+        }
+
+        return data;
+    }
+
+    function appendParagraph(parent, text) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        parent.append(p);
+    }
+
+    function createSection(title) {
+        const section = document.createElement("section");
+        section.className = "live-detail-section";
+
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+
+        section.append(heading);
+
+        return section;
+    }
+
+    function appendLiveInformation(record) {
+
+        const body = element("drawerBody");
+
+        if (!body) return;
+
+        const section = createSection(
+            "模拟审核执行信息"
+        );
+
+        appendParagraph(
+            section,
+            "运行模式：DEMO · 浏览器模拟执行记录"
+        );
+
+        appendParagraph(
+            section,
+            "Run ID：" + record.run_id
+        );
+
+        appendParagraph(
+            section,
+            "Request ID：" + record.request_id
+        );
+
+        appendParagraph(
+            section,
+            "服务版本：" +
+            (record.service_version || "未确认")
+        );
+
+        appendParagraph(
+            section,
+            "审核结论：" + record.project_result +
+            "；允许继续提交：" +
+            (record.allow_submit ? "是" : "否")
+        );
+
+        appendParagraph(
+            section,
+            "规则记录覆盖完整：" +
+            (record.review_complete ? "是" : "否")
+        );
+
+        appendParagraph(
+            section,
+            "存在未完成审核项：" +
+            (record.has_incomplete_review ? "是" : "否")
+        );
+
+        const summary = record.rule_summary;
+
+        appendParagraph(
+            section,
+            "通过：" + summary.pass_count +
+            "；不通过：" + summary.fail_count +
+            "；无法判断：" + summary.unknown_count +
+            "；跳过：" + summary.skipped_count +
+            "；不适用：" + summary.na_count +
+            "；缺失：" + summary.missing_count
+        );
+
+        if (record.run_error) {
+            appendParagraph(
+                section,
+                "运行异常：" +
+                (record.run_error.error_code || "") +
+                " " +
+                (record.run_error.error_message || "")
+            );
+        }
+
+        body.prepend(section);
+
+        // 未实现规则不属于真实执行结果。
+        // 单独展示，不伪造23字段记录。
+        const missing = createSection(
+            "缺失规则清单（未产生执行结果）"
+        );
+
+        if (!record.missing_rules.length) {
+
+            appendParagraph(
+                missing,
+                "当前没有缺失规则。"
+            );
+
+        } else {
+
+            appendParagraph(
+                missing,
+                "以下规则没有产生正式执行结果，不能计为PASS或NA。"
+            );
+
+            const table = document.createElement("table");
+            table.className = "live-missing-table";
+
+            const head = document.createElement("thead");
+            const header = document.createElement("tr");
+
+            [
+                "规则ID",
+                "规则名称",
+                "状态",
+                "原因"
+            ].forEach(text => {
+                const th = document.createElement("th");
+                th.textContent = text;
+                header.append(th);
+            });
+
+            head.append(header);
+            table.append(head);
+
+            const tbody = document.createElement("tbody");
+
+            record.missing_rules.forEach(rule => {
+
+                const row = document.createElement("tr");
+
+                [
+                    rule.rule_id,
+                    rule.rule_name,
+                    "MISSING",
+                    rule.reason
+                ].forEach((text, index) => {
+
+                    const td = document.createElement("td");
+
+                    if (index === 2) {
+                        const tag = document.createElement("span");
+                        tag.className = "live-missing-tag";
+                        tag.textContent = text;
+                        td.append(tag);
+                    } else {
+                        td.textContent = text || "—";
+                    }
+
+                    row.append(td);
+                });
+
+                tbody.append(row);
+            });
+
+            table.append(tbody);
+            missing.append(table);
+        }
+
+        body.append(missing);
+    }
+
+    function appendMockInformation(record) {
+
+        const body = element("drawerBody");
+
+        if (!body) return;
+
+        const section = createSection(
+            "模拟审核信息"
+        );
+
+        appendParagraph(
+            section,
+            "运行模式：MOCK · 不代表真实AI规则执行。"
+        );
+
+        if (record.basic_check_result) {
+
+            appendParagraph(
+                section,
+                "基础模拟检查：" +
+                record.basic_check_result
+            );
+
+            appendParagraph(
+                section,
+                "正式规则未执行，不能用于真实质量评测。"
+            );
+        }
+
+        if (record.run_error) {
+
+            appendParagraph(
+                section,
+                "模拟异常：" +
+                String(record.run_error)
+            );
+        }
+
+        if (Array.isArray(record.business_suggestions)) {
+
+            record.business_suggestions.forEach(message => {
+                appendParagraph(
+                    section,
+                    String(message)
+                );
+            });
+        }
+
+        body.prepend(section);
+    }
+
+    function closeDetail() {
+
+        control.detailRevision++;
+
+        const drawer = element("reviewDrawer");
+
+        if (drawer && drawer.open) {
+            drawer.close();
+        }
+    }
+
+    async function openLiveDetail(runId) {
+
+        const revision = ++control.detailRevision;
+        const modeRevision = control.revision;
+
+        const drawer = element("reviewDrawer");
+        const body = element("drawerBody");
+
+        if (!drawer || !body) return;
+
+        body.replaceChildren();
+
+        const message = document.createElement("p");
+        message.textContent = "正在查询模拟审核详情……";
+
+        body.append(message);
+
+        const subtitle = element("drawerSubtitle");
+
+        if (subtitle) {
+            subtitle.textContent = runId;
+        }
+
+        if (!drawer.open) drawer.showModal();
+
+        try {
+
+            const data = validateDetail(
+                await fetchData(
+                    API + "/" + encodeURIComponent(runId)
+                ),
+                runId
+            );
+
+            if (
+                revision !== control.detailRevision ||
+                modeRevision !== control.revision ||
+                control.mode !== "DEMO" ||
+                !drawer.open
+            ) return;
+
+            const index = REVIEWS.findIndex(
+                record => record.run_id === runId
+            );
+
+            if (index < 0) return;
+
+            REVIEWS[index] = {
+                ...data,
+                detail_loaded: true
+            };
+
+            // 原有详情函数负责展示23字段、
+            // 原始项目、规则明细和技术信息。
+            // 先关闭加载状态，再交给原函数打开。
+            drawer.close();
+
+            originalOpenReview(runId);
+
+            appendLiveInformation(data);
+
+        } catch (error) {
+
+            if (
+                revision !== control.detailRevision ||
+                modeRevision !== control.revision ||
+                control.mode !== "DEMO" ||
+                !drawer.open
+            ) return;
+
+            body.replaceChildren();
+
+            const section = createSection(
+                "审核详情加载失败"
+            );
+
+            appendParagraph(
+                section,
+                "未取得有效的模拟审核详情，请关闭后重试。"
+            );
+
+            appendParagraph(
+                section,
+                "Run ID：" + runId
+            );
+
+            body.append(section);
+
+            console.error(
+                "Platform detail failed:",
+                error
+            );
+        }
+    }
+
+    openReview = function (runId) {
+
+        if (control.mode === "DEMO") {
+            return openLiveDetail(runId);
+        }
+
+        originalOpenReview(runId);
+
+        const record = REVIEWS.find(
+            item => item.run_id === runId
+        );
+
+        if (record) appendMockInformation(record);
+    };
+
+    // ====================================
+    // 4. 导航与模式管理
+    // ====================================
+
+    navigate = function (page) {
+
+        control.page = page;
+
+        originalNavigate(page);
+    };
+
+    function installToolbar() {
+
+        const metrics = element("metrics");
+
+        if (!metrics) {
+            throw new Error("未找到平台统计区域");
+        }
+
+        const toolbar = document.createElement("div");
+        toolbar.className = "platform-live-toolbar";
+
+        const label = document.createElement("label");
+        label.htmlFor = "platformExecutionMode";
+        label.textContent = "数据模式";
+
+        const select = document.createElement("select");
+        select.id = "platformExecutionMode";
+
+        [
+            ["DEMO", "DEMO · 模拟审核"]
+        ].forEach(([value, title]) => {
+
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = title;
+
+            select.append(option);
+        });
+
+        select.value = "DEMO";
+
+        const refresh = document.createElement("button");
+        refresh.type = "button";
+        refresh.id = "platformRefresh";
+        refresh.className = "platform-refresh";
+        refresh.textContent = "刷新数据";
+
+        const source = document.createElement("span");
+        source.id = "platformSourceLabel";
+        source.className = "platform-source-label";
+
+        toolbar.append(
+            label,
+            select,
+            refresh,
+            source
+        );
+
+        const message = document.createElement("div");
+        message.id = "platformDataMessage";
+        message.className = "platform-data-message";
+
+        metrics.before(toolbar, message);
+
+        select.addEventListener("change", () => {
+
+            closeDetail();
+
+            control.mode = select.value;
+
+            refreshData();
+        });
+
+        refresh.addEventListener("click", () => {
+
+            closeDetail();
+
+            refreshData();
+        });
+
+        updateSource();
+
+        // 旧版DEMO说明不再适用于DEMO模式。
+        const notice = document.querySelector(".notice");
+
+        if (notice) {
+            notice.textContent =
+                "开发验证版本 V0.5.0。" +
+                "业务审核为浏览器本地模拟。历史质量评测为只读快照。" +
+                "质量评测及Bad Case模块仍处于建设阶段。";
+        }
+    }
+
+    // ====================================
+    // 5. 页面初始化
+    // ====================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            try {
+
+                installToolbar();
+
+                const drawer = element("reviewDrawer");
+
+                if (drawer) {
+                    drawer.addEventListener(
+                        "cancel",
+                        () => {
+                            control.detailRevision++;
+                        }
+                    );
+                }
+
+                const close = element("closeDrawer");
+
+                if (close) {
+                    close.addEventListener(
+                        "click",
+                        () => {
+                            control.detailRevision++;
+                        }
+                    );
+                }
+
+                window.addEventListener(
+                    "storage",
+                    event => {
+
+                        if (
+                            control.mode === "MOCK" &&
+                            event.key ===
+                                "ai_project_review_records_v1"
+                        ) {
+                            refreshData();
+                        }
+                    }
+                );
+
+                window.addEventListener(
+                    "pageshow",
+                    event => {
+
+                        if (event.persisted) {
+                            refreshData();
+                        }
+                    }
+                );
+
+                refreshData();
+
+                console.info(
+                    "Platform DEMO controller initialized"
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                PMFeedback.toast("平台初始化失败，请刷新重试", "error");
+            }
+        }
+    );
+})();
+</script>
+
+<script src="shared.js"></script>
+<script src="badcases.js"></script>
+<script src="evaluation.js"></script>
+<script src="ui_day10.js"></script>
+<script src="platform_layout.js"></script>
+
+<!-- DAY11_UI014_017 -->
+<style>
+body.d11-final-review .platform-live-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+}
+
+.platform-live-toolbar .review-select {
+    width: 185px !important;
+}
+
+.platform-live-toolbar select,
+.platform-live-toolbar button {
+    min-height: 34px;
+}
+
+#platformDataMessage[data-status="SUCCESS"],
+#platformDataMessage:empty,
+#evalMessage:empty {
+    display: none !important;
+}
+
+body:not(.d11-final-review) .platform-live-toolbar,
+body:not(.d11-final-review) #platformDataMessage {
+    display: none !important;
+}
+
+body.d11-final-records #metrics,
+body.d11-final-overview #metrics {
+    display: none !important;
+}
+
+body.d11-final-records #pageContent .filters {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+body.d11-final-records #pageContent .filters > * {
+    flex: 1 1 145px;
+    min-width: 0;
+    width: auto !important;
+}
+
+body.d11-final-records #pageContent .filters button {
+    flex: 0 0 auto;
+    min-height: 36px;
+}
+
+body.d11-final-records #pageContent .card {
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+body.d11-final-records #pageContent .table-wrap {
+    margin-top: 8px;
+}
+
+#evalWorkspace .eval-card {
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+#evalWorkspace .eval-toolbar {
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+#evalWorkspace .eval-toolbar h3 {
+    margin: 0 0 4px;
+}
+
+#evalWorkspace .eval-toolbar p {
+    margin: 4px 0;
+}
+
+#d11TaskDetails {
+    background: #fff;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+#d11TaskDetails summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #43516a;
+}
+
+#d11TaskDetails[open] summary {
+    margin-bottom: 14px;
+}
+
+.d11-overview-section {
+    background: #fff;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.d11-overview-section h3 {
+    font-size: 15px;
+    margin: 0 0 14px;
+}
+
+.d11-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.d11-overview-metric {
+    border: 1px solid #e5eaf1;
+    border-radius: 8px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.d11-overview-label {
+    font-size: 13px;
+    color: #738096;
+}
+
+.d11-overview-value {
+    font-size: 27px;
+    font-weight: 600;
+    margin: 9px 0;
+    color: #24334a;
+}
+
+.d11-overview-note {
+    font-size: 12px;
+    color: #738096;
+    line-height: 1.6;
+}
+
+.d11-overview-positive {
+    color: #26845b;
+}
+
+.d11-overview-negative {
+    color: #bd4854;
+}
+
+.d11-overview-empty {
+    padding: 20px;
+    color: #738096;
+    text-align: center;
+}
+
+@media(max-width: 850px) {
+    .d11-overview-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    .d11-overview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+(function () {
+    "use strict";
+
+    const byId = id => document.getElementById(id);
+
+    function percent(n, d) {
+        return d > 0
+            ? (n / d * 100).toFixed(2) + "%"
+            : "—";
+    }
+
+    function metric(label, value, note, color = "") {
+        return `
+          <div class="d11-overview-metric">
+            <div class="d11-overview-label">${label}</div>
+            <div class="d11-overview-value ${color}">
+              ${value}
+            </div>
+            <div class="d11-overview-note">${note}</div>
+          </div>`;
+    }
+
+    function section(title, content) {
+        return `
+          <section class="d11-overview-section">
+            <h3>${title}</h3>
+            <div class="d11-overview-grid">
+              ${content}
+            </div>
+          </section>`;
+    }
+
+    function renderOverviewFinal() {
+        const host = byId("pageContent");
+        const mode = byId("platformExecutionMode")
+            ?.value || "DEMO";
+
+        const message = byId("platformDataMessage");
+        const refresh = byId("platformRefresh");
+
+        if (refresh?.disabled) {
+            host.innerHTML =
+                '<div class="d11-overview-empty">正在加载审核数据…</div>';
+            return;
+        }
+
+        if (message?.dataset.status === "ERROR") {
+            host.innerHTML =
+                '<div class="d11-overview-empty">数据加载失败，暂无可用统计。</div>';
+            return;
+        }
+
+        const records = Array.isArray(REVIEWS)
+            ? REVIEWS : [];
+
+        const total = records.length;
+
+        const projectIds = records.map(r =>
+            r.project_id || r.project?.project_id
+        ).filter(Boolean);
+
+        const projects = new Set(projectIds).size;
+
+        const repeated = projectIds.length - projects;
+
+        const passed = records.filter(
+            r => r.project_result === "PASS"
+        ).length;
+
+        const failed = records.filter(
+            r => r.project_result === "FAIL"
+        ).length;
+
+        const unknown = records.filter(
+            r => r.project_result === "UNKNOWN"
+        ).length;
+
+        const complete = records.filter(
+            r => r.review_complete === true
+        ).length;
+
+        const rules = records.flatMap(r =>
+            Array.isArray(r.rule_results)
+                ? r.rule_results : []
+        );
+
+        const executed = rules.filter(r =>
+            ["SUCCESS", "ERROR", "TIMEOUT"]
+                .includes(r.execution_status)
+        );
+
+        const errors = executed.filter(r =>
+            ["ERROR", "TIMEOUT"]
+                .includes(r.execution_status)
+        ).length;
+
+        const uniqueRules = new Set(
+            executed.map(r => r.rule_id).filter(Boolean)
+        ).size;
+
+        const ruleCount = RULES.length;
+
+        host.innerHTML = `
+          <p class="d11-overview-note">
+            当前模式：${mode === "MOCK"
+                ? "MOCK · 模拟审核"
+                : "DEMO · 模拟审核"}。
+            统计范围为当前已加载的业务审核记录，
+            不包含自动化质量评测任务。
+          </p>
+
+          ${total === 0 ? `
+            <div class="d11-overview-empty">
+              当前模式暂无审核记录
+            </div>` : ""}
+
+          ${section("01 · 审核规模",
+            metric("审核总次数", total, "按审核记录计数")
+            + metric("业务项目总数", associationMetrics()?.projects ?? "—",
+                "业务项目表按ID去重")
+            + metric("重复审核次数", repeated,
+                "同一项目首次之外的审核次数")
+          )}
+
+          ${section("02 · 审核结果",
+            metric("审核通过率", percent(passed,total),
+                passed + " / " + total,
+                "d11-overview-positive")
+            + metric("审核不通过率", percent(failed,total),
+                failed + " / " + total,
+                "d11-overview-negative")
+            + metric("无法判断率", percent(unknown,total),
+                unknown + " / " + total)
+          )}
+
+          ${section("03 · 规则执行质量",
+            metric("完整审核率", percent(complete,total),
+                complete + " / " + total)
+            + metric("规则执行异常率",
+                percent(errors,executed.length),
+                errors + " / " + executed.length
+                + " 条实际执行规则")
+            + metric("规则覆盖率",
+                total ? percent(uniqueRules,ruleCount) : "—",
+                "已实际执行的不同规则 / 全部规则")
+          )}
+
+          <p class="d11-overview-note">
+            审核通过率不代表AI准确率。
+            未执行、不适用和依赖跳过不计入规则执行异常率。
+            列表未提供规则明细时，规则执行指标不可用。
+          </p>
+        `;
+
+        // 列表接口可能只返回摘要，不返回完整规则明细。
+        // 此时不得把缺失数据误算为0%。
+        if (total && rules.length === 0) {
+            const values = host.querySelectorAll(
+                ".d11-overview-section:last-of-type "
+                + ".d11-overview-value"
+            );
+
+            if (values[1]) values[1].textContent = "—";
+            if (values[2]) values[2].textContent = "—";
+        }
+    }
+
+    function updateEvaluationLayout() {
+        const workspace = byId("evalWorkspace");
+        const detail = byId("evalTaskDetail");
+        const quality = byId("evalQuality");
+        const badCases = byId("evalBadCases");
+
+        if (!workspace || !detail || !quality) return;
+
+        let wrapper = byId("d11TaskDetails");
+
+        if (!wrapper) {
+            wrapper = document.createElement("details");
+            wrapper.id = "d11TaskDetails";
+
+            const summary = document.createElement("summary");
+            summary.textContent = "评测任务执行详情";
+
+            wrapper.append(summary);
+
+            if (badCases) {
+                workspace.insertBefore(wrapper,badCases);
+            } else {
+                workspace.append(wrapper);
+            }
+
+            wrapper.append(detail);
+        }
+
+        const text = detail.textContent || "";
+
+        const running = /\b(PENDING|RUNNING)\b/.test(text);
+
+        if (running && !wrapper.open) {
+            wrapper.open = true;
+        }
+
+        if (wrapper.dataset.running === "true" && !running) {
+            wrapper.open = false;
+        }
+
+        wrapper.dataset.running = String(running);
+    }
+
+    function updatePage() {
+        const title = byId("pageTitle")
+            ?.textContent.trim() || "";
+
+        const overview = title === "审核概览";
+        const records = title === "审核记录";
+
+        document.body.classList.toggle(
+            "d11-final-review",overview || records
+        );
+
+        document.body.classList.toggle(
+            "d11-final-overview",overview
+        );
+
+        document.body.classList.toggle(
+            "d11-final-records",records
+        );
+
+        updateEvaluationLayout();
+    }
+
+    function install() {
+        if (!byId("pageContent")) return;
+
+        // 保留原有导航、审核记录和Bad Case事件。
+        PAGES.overview[2] = renderOverviewFinal;
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(() => {
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(() => {
+                scheduled = false;
+                observer.disconnect();
+
+                try {
+                    updatePage();
+                } finally {
+                    observe();
+                }
+            });
+        });
+
+        function observe() {
+            observer.observe(document.body,{
+                childList:true,
+                subtree:true,
+                characterData:true
+            });
+        }
+
+        updatePage();
+        observe();
+
+        if (byId("pageTitle")?.textContent.trim()
+                === "审核概览") {
+            renderOverviewFinal();
+        }
+
+        console.info("Day 11 UI-014~017 已安装");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",install
+        );
+    } else {
+        install();
+    }
+})();
+</script>
+
+
+<!-- DAY11_UI018_START -->
+
+<style>
+
+/* ==============================
+   1. 审核概览与审核记录工具栏
+   ============================== */
+
+body.d11-final-review .platform-live-toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 12px !important;
+}
+
+.platform-live-toolbar > label {
+    display: inline-flex !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.platform-live-toolbar > .review-select,
+.platform-live-toolbar > .d11-mode-control,
+.platform-live-toolbar > select {
+    width: 190px !important;
+    min-width: 190px !important;
+    max-width: 190px !important;
+    flex: 0 0 190px !important;
+    margin: 0 !important;
+}
+
+.platform-live-toolbar .review-select button,
+.platform-live-toolbar .d11-mode-control button {
+    width: 100% !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+}
+
+#platformRefresh {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 36px !important;
+    padding: 8px 16px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+#platformSourceLabel {
+    width: auto !important;
+    flex: 1 1 180px !important;
+    margin: 0 !important;
+    text-align: right;
+    font-size: 12px;
+}
+
+
+/* ==============================
+   2. 质量评测任务操作栏
+   ============================== */
+
+#evalWorkspace .d11-eval-task-toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    margin: 14px 0 0 !important;
+}
+
+.d11-eval-task-toolbar > label {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.d11-eval-task-toolbar > .review-select,
+.d11-eval-task-toolbar > .d11-task-control,
+.d11-eval-task-toolbar > select {
+    flex: 1 1 280px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.d11-eval-task-toolbar .review-select button,
+.d11-eval-task-toolbar .d11-task-control button {
+    width: 100% !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+}
+
+#evalRefresh,
+#evalCreate {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 8px 16px !important;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   3. 质量指标：固定4列2行
+   ============================== */
+
+#evalQuality .d11-quality-grid {
+    display: grid !important;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+}
+
+#evalQuality .d11-quality-grid > * {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 112px !important;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+}
+
+@media (max-width: 850px) {
+
+    #evalQuality .d11-quality-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #platformSourceLabel {
+        text-align: left;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    #evalQuality .d11-quality-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .d11-eval-task-toolbar > .d11-task-control {
+        flex-basis: 100% !important;
+    }
+
+}
+
+</style>
+
+<script>
+(function () {
+    "use strict";
+
+    const byId = id =>
+        document.getElementById(id);
+
+    // 定位下拉框在工具栏中的直接容器，
+    // 兼容原生下拉框与自定义下拉框。
+    function directChild(element, parent) {
+
+        if (!element || !parent) return null;
+
+        let node = element;
+
+        while (node && node.parentElement !== parent) {
+            node = node.parentElement;
+        }
+
+        return node;
+    }
+
+    function updateReviewToolbar() {
+
+        const mode = byId("platformExecutionMode");
+
+        const toolbar = document.querySelector(
+            ".platform-live-toolbar"
+        );
+
+        const control = directChild(mode, toolbar);
+
+        if (control) {
+            control.classList.add("d11-mode-control");
+        }
+    }
+
+    function updateEvaluationToolbar() {
+
+        const workspace = byId("evalWorkspace");
+        const select = byId("evalTaskSelect");
+        const refresh = byId("evalRefresh");
+        const create = byId("evalCreate");
+
+        if (!workspace || !select || !refresh || !create) {
+            return;
+        }
+
+        const toolbar = refresh.closest(".eval-toolbar");
+
+        if (!toolbar) return;
+
+        toolbar.classList.add("d11-eval-task-toolbar");
+
+        const control = directChild(select, toolbar);
+
+        if (control) {
+            control.classList.add("d11-task-control");
+        }
+
+        // 移动原按钮，不创建新按钮，
+        // 保留原有点击事件和禁用状态。
+        if (create.parentElement !== toolbar) {
+            toolbar.appendChild(create);
+        }
+    }
+
+
+    function updateQualityGrid() {
+
+        const quality = byId("evalQuality");
+
+        if (!quality) return;
+
+        // 清除上一轮可能错误添加的布局类。
+        quality.classList.remove("d11-quality-grid");
+
+        quality.querySelectorAll(
+            ".d11-quality-grid"
+        ).forEach(node => {
+            node.classList.remove("d11-quality-grid");
+        });
+
+        const labels = [
+            "严格准确率",
+            "误判率 FPR",
+            "漏判率 FNR",
+            "执行成功率",
+            "结构化合格率",
+            "二分类覆盖率",
+            "违规未识别率",
+            "Bad Case"
+        ];
+
+        const normalize = value =>
+            String(value || "")
+                .replace(/\s+/g, " ")
+                .trim();
+
+        // 精确识别指标标题，而不是搜索整个区域。
+        const nodes = Array.from(
+            quality.querySelectorAll("*")
+        );
+
+        const labelNodes = labels.map(label =>
+            nodes.find(node =>
+                node.children.length === 0 &&
+                normalize(node.textContent) === label
+            )
+        );
+
+        if (labelNodes.some(node => !node)) {
+            return;
+        }
+
+        // 查找8个标题最近的公共父容器。
+        let grid = labelNodes[0].parentElement;
+
+        while (
+            grid &&
+            grid !== quality &&
+            !labelNodes.every(node => grid.contains(node))
+        ) {
+            grid = grid.parentElement;
+        }
+
+        // 禁止对整个质量报告应用网格布局。
+        if (!grid || grid === quality) {
+            return;
+        }
+
+        // 验证每个标题属于独立的指标卡片。
+        const cards = labelNodes.map(node => {
+
+            let card = node;
+
+            while (
+                card &&
+                card.parentElement !== grid
+            ) {
+                card = card.parentElement;
+            }
+
+            return card;
+        });
+
+        if (
+            cards.some(card => !card) ||
+            new Set(cards).size !== 8 ||
+            grid.children.length !== 8
+        ) {
+            return;
+        }
+
+        // 只允许8张独立指标卡片的直接父容器
+        // 使用4列2行布局。
+        grid.classList.add("d11-quality-grid");
+    }
+
+    function update() {
+        updateReviewToolbar();
+        updateEvaluationToolbar();
+        updateQualityGrid();
+    }
+
+    function install() {
+
+        let scheduled = false;
+
+        const observer = new MutationObserver(() => {
+
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(() => {
+
+                scheduled = false;
+                observer.disconnect();
+
+                try {
+                    update();
+                } finally {
+                    observe();
+                }
+            });
+        });
+
+        function observe() {
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+        }
+
+        update();
+        observe();
+
+        console.info("Day 11 UI-018 已安装");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded", install
+        );
+    } else {
+        install();
+    }
+
+})();
+</script>
+
+<!-- DAY11_UI018_END -->
+
+
+<!-- DAY11_UI018_FIX_START -->
+<style>
+
+#evalQuality {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+#evalQuality .d11-quality-grid {
+    display: grid !important;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 12px !important;
+}
+
+#evalQuality .d11-quality-grid > * {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 108px !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+}
+
+@media (max-width: 850px) {
+    #evalQuality .d11-quality-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 500px) {
+    #evalQuality .d11-quality-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+</style>
+<!-- DAY11_UI018_FIX_END -->
+
+
+<!-- DAY11_UI019_START -->
+<style>
+#d19Overview {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    color: #24334a;
+}
+.d19-panel {
+    background: white;
+    border: 1px solid #dfe5ee;
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+}
+.d19-panel h3 {
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+.d19-note {
+    font-size: 12px;
+    color: #738096;
+    line-height: 1.6;
+}
+.d19-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+}
+.d19-two {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+.d19-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    background: white;
+    border: 1px solid #dfe5ee;
+    border-radius: 9px;
+    padding: 14px;
+    min-width: 0;
+    cursor: pointer;
+    text-align: left;
+    color: #24334a;
+}
+.d19-metric:hover {
+    border-color: #3459c7;
+    background: #f7f9ff;
+}
+.d19-value {
+    font-size: 27px;
+    font-weight: 650;
+    line-height: 1.2;
+}
+.d19-link {
+    color: #3459c7;
+    font-size: 12px;
+}
+.d19-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #edf0f5;
+    padding: 11px 0;
+    cursor: pointer;
+    text-align: left;
+    color: #24334a;
+}
+.d19-action:last-child {
+    border-bottom: 0;
+}
+.d19-action:hover {
+    background: #f7f9ff;
+}
+.d19-grow {
+    flex: 1;
+    min-width: 0;
+}
+.d19-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d69b42;
+    flex-shrink: 0;
+}
+.d19-result {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.d19-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+.d19-ring-inner {
+    background: white;
+    border-radius: 50%;
+    width: 85px;
+    height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.d19-ring-inner strong {
+    font-size: 25px;
+}
+.d19-empty {
+    padding: 20px 0;
+    text-align: center;
+    color: #738096;
+    font-size: 13px;
+}
+#d19Drill {
+    width: min(850px,94vw);
+    max-height: 82vh;
+    border: 1px solid #dfe5ee;
+    border-radius: 12px;
+    padding: 0;
+    color: #24334a;
+    background: white;
+}
+#d19Drill::backdrop {
+    background: rgba(25,39,65,.35);
+}
+.d19-dialog-head {
+    position: sticky;
+    top: 0;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #dfe5ee;
+    z-index: 1;
+}
+#d19DrillBody {
+    padding: 20px;
+    overflow: auto;
+}
+.d19-dialog-head button,
+.d19-small-button {
+    border: 1px solid #dfe5ee;
+    border-radius: 6px;
+    padding: 7px 12px;
+    background: white;
+    color: #3459c7;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.d19-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.d19-table th,
+.d19-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    vertical-align: top;
+}
+.d19-table th {
+    background: #f4f6fa;
+}
+.d19-rule-bar {
+    height: 5px;
+    background: #e9edf5;
+    border-radius: 5px;
+    margin-top: 7px;
+    overflow: hidden;
+}
+.d19-rule-bar span {
+    display: block;
+    height: 100%;
+    background: #5275cd;
+}
+@media(max-width:950px) {
+    .d19-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .d19-two {
+        grid-template-columns: 1fr;
+    }
+}
+@media(max-width:550px) {
+    .d19-grid {
+        grid-template-columns: 1fr;
+    }
+    .d19-result {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+(function () {
+    "use strict";
+
+    const byId = id => document.getElementById(id);
+
+    const escapeHTML = value =>
+        String(value ?? "—").replace(
+            /[&<>"']/g,
+            c => ({
+                "&":"&amp;",
+                "<":"&lt;",
+                ">":"&gt;",
+                '"':"&quot;",
+                "'":"&#39;"
+            })[c]
+        );
+
+    const pct = (n,d) =>
+        d ? (n/d*100).toFixed(2)+"%" : "—";
+
+    const state = {
+        revision: 0,
+        records: [],
+        details: [],
+        failedDetails: 0,
+        loading: false,
+        mode: "DEMO",
+        actions: new Map(),
+        nextAction: 0
+    };
+
+    function actionId(fn) {
+        const id = String(++state.nextAction);
+        state.actions.set(id,fn);
+        return id;
+    }
+
+    function projectId(record) {
+        return record.project?.project_id
+            || record.project_id || "";
+    }
+
+    function projectName(record) {
+        return record.project?.project_name
+            || record.project_name || "未命名项目";
+    }
+
+    function incomplete(record) {
+        return record.review_complete === false
+            || record.has_incomplete_review === true;
+    }
+
+    function complete(record) {
+        return record.review_complete === true
+            || (
+                record.review_complete == null &&
+                record.has_incomplete_review === false
+            );
+    }
+
+    function resultName(value) {
+        return ({
+            PASS:"通过",
+            FAIL:"不通过",
+            UNKNOWN:"无法判断"
+        })[value] || value || "—";
+    }
+
+    function metric(label,value,note,fn) {
+        return `
+          <button type="button" class="d19-metric"
+              data-d19-action="${actionId(fn)}">
+            <span class="d19-note">${label}</span>
+            <strong class="d19-value">${value}</strong>
+            <span class="d19-note">${note}</span>
+            <span class="d19-link">查看明细 ›</span>
+          </button>`;
+    }
+
+    function issue(title,note,fn) {
+        return `
+          <button type="button" class="d19-action"
+              data-d19-action="${actionId(fn)}">
+            <span class="d19-dot"></span>
+            <span class="d19-grow">
+              <strong>${escapeHTML(title)}</strong>
+              <span class="d19-note"
+                    style="display:block;margin-top:4px">
+                ${escapeHTML(note)}
+              </span>
+            </span>
+            <span>›</span>
+          </button>`;
+    }
+
+    function ensureDialog() {
+        let dialog = byId("d19Drill");
+
+        if (dialog) return dialog;
+
+        dialog = document.createElement("dialog");
+        dialog.id = "d19Drill";
+
+        dialog.innerHTML = `
+          <div class="d19-dialog-head">
+            <strong id="d19DrillTitle"></strong>
+            <button type="button"
+                    id="d19DrillClose">关闭 ×</button>
+          </div>
+          <div id="d19DrillBody"></div>`;
+
+        document.body.append(dialog);
+
+        byId("d19DrillClose").onclick =
+            () => dialog.close();
+
+        return dialog;
+    }
+
+    function showDialog(title,body) {
+        const dialog = ensureDialog();
+
+        byId("d19DrillTitle").textContent = title;
+        byId("d19DrillBody").innerHTML = body;
+
+        if (!dialog.open) dialog.showModal();
+    }
+
+    function openRecord(runId) {
+        const dialog = byId("d19Drill");
+
+        if (dialog?.open) dialog.close();
+
+        openReview(runId);
+    }
+
+    function showRecords(title,records) {
+        const rows = records.map(r => `
+          <tr>
+            <td>
+              ${escapeHTML(projectName(r))}
+              <div class="d19-note">
+                ${escapeHTML(projectId(r))}
+              </div>
+            </td>
+            <td>${escapeHTML(resultName(r.project_result))}</td>
+            <td>${incomplete(r)?"未完整":
+                complete(r)?"完整":"未知"}</td>
+            <td>${escapeHTML(r.reviewed_at)}</td>
+            <td>
+              <button class="d19-small-button"
+                data-d19-action="${actionId(
+                    () => openRecord(r.run_id)
+                )}">查看详情</button>
+            </td>
+          </tr>`).join("");
+
+        showDialog(title,`
+          <p class="d19-note">共 ${records.length} 条审核记录</p>
+          ${records.length ? `
+          <table class="d19-table">
+            <thead><tr>
+              <th>项目</th>
+              <th>审核结论</th>
+              <th>完整性</th>
+              <th>审核时间</th>
+              <th>操作</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>` :
+          '<div class="d19-empty">暂无匹配记录</div>'}
+        `);
+    }
+
+    function showBusinessProjects(currentOnly) {
+        if (!associationMetrics()) return showDialog("关联不可用", "当前模式无业务项目关联数据");
+        const entries = associationProjects.filter(p => !currentOnly || state.records.some(r=>projectId(r)===p.project_id && associationStatus(r)==="CURRENT"));
+        showDialog(currentOnly ? "当前有效审核项目" : "业务项目列表", `<p class="d19-note">共 ${entries.length} 个业务项目</p><table class="d19-table"><thead><tr><th>项目名称</th><th>项目ID</th><th>操作</th></tr></thead><tbody>${entries.map(p=>`<tr><td>${escapeHTML(p.project_name)}</td><td>${escapeHTML(p.project_id)}</td><td><button class="d19-small-button" data-d19-action="${actionId(()=>showRecords("项目审核记录",state.records.filter(r=>projectId(r)===p.project_id && (!currentOnly || associationStatus(r)==="CURRENT"))))}">查看审核记录</button></td></tr>`).join("")}</tbody></table>`);
+    }
+
+    function showProjects(repeatedOnly=false) {
+        const groups = new Map();
+
+        state.records.forEach(r => {
+            const id = projectId(r);
+            if (!id) return;
+
+            if (!groups.has(id)) groups.set(id,[]);
+            groups.get(id).push(r);
+        });
+
+        const entries = [...groups.entries()]
+            .filter(([id,rs]) =>
+                !repeatedOnly || rs.length > 1
+            );
+
+        const rows = entries.map(([id,rs]) => `
+          <tr>
+            <td>${escapeHTML(projectName(rs[0]))}</td>
+            <td>${escapeHTML(id)}</td>
+            <td>${rs.length}</td>
+            <td>
+              <button class="d19-small-button"
+                data-d19-action="${actionId(
+                    () => showRecords(
+                        projectName(rs[0])+" · 审核记录",rs
+                    )
+                )}">查看审核记录</button>
+            </td>
+          </tr>`).join("");
+
+        showDialog(
+            repeatedOnly?"重复审核项目":"覆盖项目列表",
+            `
+            <p class="d19-note">
+              共 ${entries.length} 个项目，按项目ID去重
+            </p>
+            ${entries.length ? `
+              <table class="d19-table">
+                <thead><tr>
+                  <th>项目名称</th>
+                  <th>项目ID</th>
+                  <th>审核次数</th>
+                  <th>操作</th>
+                </tr></thead>
+                <tbody>${rows}</tbody>
+              </table>` :
+              '<div class="d19-empty">暂无匹配项目</div>'}
+            `
+        );
+    }
+
+    function gotoRecords(result="") {
+        const dialog = byId("d19Drill");
+
+        if (dialog?.open) dialog.close();
+
+        navigate("records");
+
+        const filter = byId("resultFilter");
+
+        if (filter) {
+            filter.value = result;
+            filter.dispatchEvent(
+                new Event("change",{bubbles:true})
+            );
+        }
+
+        window.scrollTo(0,0);
+    }
+
+    function showRuleRows(title,rows) {
+        showDialog(title,`
+          <p class="d19-note">
+            共 ${rows.length} 条规则记录。
+            仅包含已成功获取的审核详情。
+          </p>
+          ${rows.length ? `
+            <table class="d19-table">
+              <thead><tr>
+                <th>项目</th>
+                <th>规则</th>
+                <th>结果 / 状态</th>
+                <th>原因</th>
+                <th>操作</th>
+              </tr></thead>
+              <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td>${escapeHTML(r.project_name)}</td>
+                  <td>${escapeHTML(r.rule_id)}</td>
+                  <td>${escapeHTML(
+                    r.result || r.execution_status
+                  )}</td>
+                  <td>${escapeHTML(r.reason)}</td>
+                  <td>
+                    <button class="d19-small-button"
+                      data-d19-action="${actionId(
+                        () => openRecord(r.run_id)
+                      )}">审核详情</button>
+                  </td>
+                </tr>`).join("")}
+              </tbody>
+            </table>` :
+            '<div class="d19-empty">暂无可用明细</div>'}
+        `);
+    }
+
+    function ruleRows() {
+        return state.details.flatMap(d =>
+            (d.rule_results || []).map(r => ({
+                ...r,
+                run_id:d.run_id,
+                project_name:projectName(d)
+            }))
+        );
+    }
+
+    function missingRows() {
+        return state.details.flatMap(d =>
+            (d.missing_rules || []).map(r => ({
+                ...r,
+                run_id:d.run_id,
+                project_name:projectName(d),
+                execution_status:"NOT_EXECUTED"
+            }))
+        );
+    }
+
+    function ranking(title,rows) {
+        const groups = new Map();
+
+        rows.forEach(r => {
+            const id = r.rule_id || "未知规则";
+            if (!groups.has(id)) groups.set(id,[]);
+            groups.get(id).push(r);
+        });
+
+        const sorted = [...groups.entries()]
+            .sort((a,b) => b[1].length-a[1].length)
+            .slice(0,5);
+
+        const max = sorted[0]?.[1].length || 1;
+
+        return `
+          <section class="d19-panel">
+            <h3>${title}</h3>
+            ${sorted.length ? sorted.map(([id,rs]) => `
+              <button class="d19-action"
+                data-d19-action="${actionId(
+                    () => showRuleRows(id+" · 问题明细",rs)
+                )}">
+                <span class="d19-grow">
+                  ${escapeHTML(id)}
+                  <span class="d19-rule-bar">
+                    <span style="width:${rs.length/max*100}%">
+                    </span>
+                  </span>
+                </span>
+                <strong>${rs.length}</strong>
+                <span>›</span>
+              </button>`).join("") :
+              `<div class="d19-empty">${
+                state.loading?"正在获取规则明细…":
+                state.failedDetails?"暂无可用规则明细":
+                "当前未发现此类问题"
+              }</div>`}
+          </section>`;
+    }
+
+    function render() {
+        const host = byId("d19Overview");
+
+        if (!host) return;
+
+        const records = state.records;
+        const total = records.length;
+
+        const passed = records.filter(
+            r => r.project_result === "PASS"
+        );
+        const failed = records.filter(
+            r => r.project_result === "FAIL"
+        );
+        const unknown = records.filter(
+            r => r.project_result === "UNKNOWN"
+        );
+        const unfinished = records.filter(incomplete);
+        const completed = records.filter(complete);
+
+        const ids = records.map(projectId).filter(Boolean);
+        const projects = new Set(ids).size;
+
+        const rules = ruleRows();
+        const missing = missingRows();
+
+        const executed = rules.filter(r =>
+            ["SUCCESS","ERROR","TIMEOUT"]
+                .includes(r.execution_status)
+        );
+
+        const errors = executed.filter(r =>
+            ["ERROR","TIMEOUT"]
+                .includes(r.execution_status)
+        );
+
+        const violations = rules.filter(
+            r => r.result === "FAIL"
+        );
+
+        const detailReady =
+            !state.loading &&
+            !state.failedDetails &&
+            state.details.length === total;
+
+        const passAngle = total ?
+            passed.length/total*100 : 0;
+
+        const failAngle = total ?
+            (passed.length+failed.length)/total*100 : 0;
+
+        const ring = total
+            ? `conic-gradient(
+                #29966c 0% ${passAngle}%,
+                #ce5656 ${passAngle}% ${failAngle}%,
+                #d6a14c ${failAngle}% 100%
+              )`
+            : "#e9edf5";
+
+        let alerts = "";
+
+        if (unknown.length) {
+            alerts += issue(
+                "存在无法判断的审核记录",
+                `${unknown.length}条，占比${pct(
+                    unknown.length,total
+                )}`,
+                () => gotoRecords("UNKNOWN")
+            );
+        }
+
+        if (unfinished.length) {
+            alerts += issue(
+                "存在未完整审核的记录",
+                `${unfinished.length}条，需要检查规则执行情况`,
+                () => showRecords("未完整审核记录",unfinished)
+            );
+        }
+
+        if (errors.length) {
+            alerts += issue(
+                "规则执行存在异常",
+                `${errors.length}条ERROR或TIMEOUT`,
+                () => showRuleRows("规则执行异常",errors)
+            );
+        }
+
+        if (missing.length) {
+            alerts += issue(
+                "存在未执行规则",
+                `${missing.length}条规则记录未执行`,
+                () => showRuleRows("未执行规则",missing)
+            );
+        }
+
+        if (state.failedDetails) {
+            alerts += `
+              <p class="d19-note" style="color:#bd4854">
+                ${state.failedDetails}条审核详情加载失败。
+                规则统计不完整，请刷新重试。
+              </p>`;
+        }
+
+        host.innerHTML = `
+          <div class="d19-note">
+            ${state.mode === "DEMO" ?
+              "模拟审核 · DEMO":"模拟审核 · MOCK"}
+            · 当前全部已加载审核记录（含独立审核）
+            · 不包含质量评测任务
+          </div>
+
+          <section class="d19-panel">
+            <h3>待关注事项</h3>
+            ${alerts || `<div class="d19-empty">${
+                state.loading?"正在检查规则执行情况…":
+                total?"当前可用数据未发现上述问题":
+                "当前暂无审核记录"
+            }</div>`}
+            <div class="d19-note">
+              同一审核记录可能触发多种问题，
+              各类问题数量不可直接相加。
+            </div>
+          </section>
+
+          <div class="d19-grid">
+            ${metric("业务项目总数", associationMetrics()?.projects ?? "—", "业务项目表按ID去重", () => showBusinessProjects(false))}
+            ${metric("已审核业务项目", associationMetrics()?.reviewed ?? "—", "仅当前有效审核关联", () => showBusinessProjects(true))}
+            ${metric("审核执行次数", total, "全部审核记录", () => gotoRecords())}
+            ${metric("独立审核记录", associationMetrics()?.independent ?? "—", "无对应业务项目", () => associationMetrics() ? showRecords("独立审核记录", records.filter(r=>associationStatus(r)==="INDEPENDENT")) : showDialog("关联不可用", "当前模式无业务项目关联数据"))}
+          </div>
+          <div class="d19-grid">
+            ${metric("重复审核次数",ids.length-projects,"同一项目首次之外的审核",()=>showProjects(true))}
+            ${metric("完整审核率",completed.length+unfinished.length===total?pct(completed.length,total):"—",completed.length+" / "+total,()=>showRecords("审核完整性明细",records))}
+          </div>
+
+          <div class="d19-two">
+            <section class="d19-panel">
+              <h3>审核结果分布</h3>
+              <div class="d19-result">
+                <div class="d19-ring"
+                     style="background:${ring}">
+                  <div class="d19-ring-inner">
+                    <strong>${total}</strong>
+                    <span class="d19-note">审核记录</span>
+                  </div>
+                </div>
+                <div class="d19-grow">
+                  ${[
+                    ["PASS","审核通过",passed,"#29966c"],
+                    ["FAIL","审核不通过",failed,"#ce5656"],
+                    ["UNKNOWN","无法判断",unknown,"#d6a14c"]
+                  ].map(([key,label,rs,color]) => `
+                    <button class="d19-action"
+                      data-d19-action="${actionId(
+                        () => gotoRecords(key)
+                      )}">
+                      <span class="d19-dot"
+                        style="background:${color}"></span>
+                      <span class="d19-grow">${label}</span>
+                      <strong>${rs.length}</strong>
+                      <span>${pct(rs.length,total)}</span>
+                      <span>›</span>
+                    </button>`).join("")}
+                </div>
+              </div>
+            </section>
+
+            <section class="d19-panel">
+              <h3>规则执行健康度</h3>
+              ${issue(
+                "规则执行异常率",
+                detailReady ?
+                  pct(errors.length,executed.length):
+                  "规则明细尚未完整加载",
+                () => showRuleRows("规则执行异常",errors)
+              )}
+              ${issue(
+                "未执行规则",
+                detailReady ?
+                  missing.length+"条规则记录":
+                  "数据尚未完整",
+                () => showRuleRows("未执行规则",missing)
+              )}
+              <p class="d19-note">
+                详情加载：${state.details.length}/${total}。
+                不适用及依赖跳过不计入实际执行次数。
+              </p>
+            </section>
+          </div>
+
+          <div class="d19-two">
+            ${ranking("高频违规规则 TOP 5",violations)}
+            ${ranking("规则执行异常 TOP 5",errors)}
+          </div>
+
+          <p class="d19-note">
+            审核通过率不代表AI准确率。
+            规则FAIL代表业务规则判定不通过，
+            不等同于AI误判。
+          </p>
+        `;
+    }
+
+    async function fetchDetail(record) {
+        const response = await fetch(
+            "/api/v1/platform/project-reviews/"
+                + encodeURIComponent(record.run_id),
+            {
+                cache:"no-store",
+                signal:AbortSignal.timeout(15000)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP "+response.status);
+        }
+
+        const body = await response.json();
+        const data = body.data;
+
+        if (
+            body.code !== "SUCCESS" ||
+            !data ||
+            data.run_id !== record.run_id ||
+            data.execution_mode !== "DEMO" ||
+            !Array.isArray(data.rule_results) ||
+            !Array.isArray(data.missing_rules)
+        ) {
+            throw new Error("审核详情协议异常");
+        }
+
+        return data;
+    }
+
+    async function loadDetails(revision) {
+        // 每批最多5个请求，避免同时请求全部详情。
+        const records = state.records.slice();
+
+        for (let i=0;i<records.length;i+=5) {
+            if (
+                revision !== state.revision ||
+                !byId("d19Overview")
+            ) return;
+
+            const batch = records.slice(i,i+5);
+
+            const results = await Promise.allSettled(
+                batch.map(fetchDetail)
+            );
+
+            if (
+                revision !== state.revision ||
+                !byId("d19Overview") ||
+                byId("platformExecutionMode")?.value !== "DEMO"
+            ) return;
+
+            results.forEach(result => {
+                if (result.status === "fulfilled") {
+                    state.details.push(result.value);
+                } else {
+                    state.failedDetails++;
+                }
+            });
+        }
+
+        if (revision !== state.revision) return;
+
+        state.loading = false;
+        render();
+    }
+
+    function renderOverview019() {
+        const host = byId("pageContent");
+        if (!host) return;
+
+        const revision = ++state.revision;
+
+        const dialog = byId("d19Drill");
+        if (dialog?.open) dialog.close();
+
+        state.mode =
+            byId("platformExecutionMode")?.value || "DEMO";
+
+        state.records = Array.isArray(REVIEWS)
+            ? REVIEWS.slice() : [];
+
+        state.details = [];
+        state.failedDetails = 0;
+        state.actions.clear();
+
+        state.loading =
+            state.mode === "DEMO" &&
+            state.records.length > 0;
+
+        host.innerHTML = '<div id="d19Overview"></div>';
+
+        if (state.mode === "MOCK") {
+            state.details = state.records.filter(
+                r => Array.isArray(r.rule_results)
+            );
+            state.failedDetails =
+                state.records.length-state.details.length;
+        }
+
+        render();
+
+        if (state.loading) {
+            loadDetails(revision);
+        }
+    }
+
+    function install() {
+        if (!PAGES.overview) {
+            console.error("UI-019: 未找到审核概览配置");
+            return;
+        }
+
+        PAGES.overview[2] = renderOverview019;
+
+        document.addEventListener("click",event => {
+            const button = event.target.closest(
+                "[data-d19-action]"
+            );
+
+            if (!button) return;
+
+            const fn = state.actions.get(
+                button.dataset.d19Action
+            );
+
+            if (fn) fn();
+        });
+
+        if (
+            byId("pageTitle")?.textContent.trim()
+                === "审核概览"
+        ) {
+            renderOverview019();
+        }
+
+        console.info("Day 11 UI-019 已安装");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",install
+        );
+    } else {
+        install();
+    }
+})();
+</script>
+<!-- DAY11_UI019_END -->
+
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="monitoring.css">
+<script src="monitoring.js"></script>
+<script>
+// UI030 final binding: use the corrected records renderer.
+PAGES.records[2] = renderRecords;
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderMetrics();
+    navigate("records");
+}, {once: true});
+</script>
+</body>
+</html>

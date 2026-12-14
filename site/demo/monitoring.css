@@ -1,0 +1,137 @@
+.pm-monitor {
+    margin-bottom: 18px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e3e6ed;
+    border-radius: 10px;
+    color: #263248;
+}
+
+.pm-monitor * {
+    box-sizing: border-box;
+}
+
+.pm-monitor-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.pm-monitor-title {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.pm-monitor-sub {
+    font-size: 12px;
+    color: #778195;
+    line-height: 1.7;
+}
+
+.pm-monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 12px;
+}
+
+.pm-monitor-cell {
+    border: 1px solid #e8eaf0;
+    background: #fafbfc;
+    border-radius: 8px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.pm-monitor-label {
+    font-size: 12px;
+    color: #778195;
+    margin-bottom: 8px;
+}
+
+.pm-monitor-value {
+    font-size: 17px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.pm-monitor-good {
+    color: #16865c;
+}
+
+.pm-monitor-warn {
+    color: #b45309;
+}
+
+.pm-monitor-progress {
+    height: 7px;
+    border-radius: 10px;
+    background: #eceef4;
+    overflow: hidden;
+    margin: 9px 0;
+}
+
+.pm-monitor-progress > div {
+    height: 100%;
+    background: #5148cd;
+    border-radius: 10px;
+}
+
+.pm-monitor-section {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #edf0f4;
+}
+
+.pm-monitor-table-wrap {
+    overflow-x: auto;
+}
+
+.pm-monitor-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pm-monitor-table th,
+.pm-monitor-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pm-monitor-table th:first-child,
+.pm-monitor-table td:first-child {
+    text-align: left;
+}
+
+.pm-monitor-table th {
+    color: #687386;
+    font-weight: 550;
+    background: #f7f8fa;
+}
+
+.pm-monitor-refresh {
+    background: #fff;
+    border: 1px solid #dfe3eb;
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: #5148cd;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.pm-monitor-note {
+    font-size: 12px;
+    color: #778195;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+    .pm-monitor-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}

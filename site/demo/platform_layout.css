@@ -1,0 +1,88 @@
+/* Day 11 UI-014 */
+
+body.d11-hide-review-mode .d11-review-mode,
+body.d11-hide-review-mode .d11-review-message,
+.d11-version-notice {
+    display: none !important;
+}
+
+/* 审核页面的数据模式紧凑化 */
+
+.d11-review-mode {
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
+}
+
+.d11-review-mode select {
+    max-width: 280px !important;
+}
+
+/* Bad Case指标区域紧凑化 */
+
+#bcWorkspace > .bc-card:first-child {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+#bcWorkspace > .bc-card:first-child > h3 {
+    display: none;
+}
+
+#bcWorkspace #bcMetrics {
+    margin: 0;
+    gap: 10px;
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+}
+
+#bcWorkspace .bc-metric {
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 8px;
+}
+
+#bcWorkspace .bc-metric span {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+#bcWorkspace .bc-metric strong {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+#bcWorkspace > .bc-card:nth-child(2) {
+    padding: 16px;
+}
+
+#bcWorkspace .bc-heading {
+    margin-bottom: 12px;
+}
+
+#bcWorkspace .bc-filters {
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#bcWorkspace .bc-heading-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#bcWorkspace .bc-message:empty {
+    display: none;
+}
+
+#bcWorkspace .bc-message.d11-load-success {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    #bcWorkspace #bcMetrics {
+        grid-template-columns:
+            repeat(auto-fit, minmax(100px, 1fr));
+    }
+}
